@@ -43,17 +43,19 @@ PYTHONPATH=/path/to/aletheia python3 -B run_law2b_gate.py
 
 Each verifier prints one `PASS` line. Each test file prints nothing on success.
 
-## Where this could go next
+## Where this went
 
-Proposed, not opened. Each needs a person's decision in the repository named.
+Draft pull requests opened on 3 December 2026 from the connections this study checked. None has been reviewed by a person. None is merged.
 
-| Repository | Proposal |
-|---|---|
-| `math0` | Hipparchus's count as an instance of the Schröder numbers; Minggatu's series with Catalan-number coefficients (atlas test 6) |
-| `incentre-lattices` | The Nine Chapters rule that returns 2 − √2; the tangent-sphere form of the radius-ratio table |
-| `cave-expedition` | Post's affine family as the Bamana code, in `symbiosis/historical-operators` |
-| `bayt-al-hikma` | Takebe's acceleration applied to al-Kāshī's polygons; al-Khalīl's sound classes as a fixed partition for the root-avoidance test |
-| `aletheia` | The five Law 2b records here as worked examples on transmitted numbers, and the question of how its seven families should be read outside operator theory |
+| Repository | Pull request | What it adds | Still proposed, not opened |
+|---|---|---|---|
+| `aletheia` | [145](https://github.com/Foundation-0/aletheia/pull/145) | A domain pack for transmitted sources, and a worked Law 2b demo on Liu Hui's figures | Whether the specification adopts the pack's reading of its families for transmitted numbers |
+| `math0` | [77](https://github.com/Foundation-0/math0/pull/77) | Hipparchus's count as an instance of the Schröder numbers | Minggatu's series with Catalan-number coefficients (atlas test 6) |
+| `incentre-lattices` | [114](https://github.com/Foundation-0/incentre-lattices/pull/114) | The Nine Chapters rule that returns 2 − √2; the tangent-sphere relation for three rows of the radius-ratio table | |
+| `cave-expedition` | [38](https://github.com/Foundation-0/cave-expedition/pull/38) | Post's affine class beside the Bamana code, in `symbiosis/historical-operators` | |
+| `bayt-al-hikma` | [27](https://github.com/Foundation-0/bayt-al-hikma/pull/27) | al-Kāshī's polygons under Liu Hui's and Seki's rules | al-Khalīl's sound classes as a fixed partition for the root-avoidance test |
+
+Nothing was opened in `f0`, `physics0`, `bi0`, `silic0n`, `astr0` or `continuum`. This study has no checked result that belongs in them yet; its notes for `continuum` are readings and prior-art pointers, listed in the first report.
 
 The atlas lists twelve further tests in [`atlas/README.md`](atlas/README.md).
 
