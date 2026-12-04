@@ -196,6 +196,51 @@ def liu_hui_replay(places: int, mode: str) -> tuple[dict[int, int], dict[int, in
     return sides, quarters
 
 
+LIU_HUI_FIGURES = ("side_12", "quarter_24", "side_24", "quarter_48", "side_48", "quarter_96", "side_96")
+LIU_HUI_CALIBRATION = ("side_12",)                             # the convention is fixed on this figure alone
+LIU_HUI_HELD_OUT = ("side_24", "quarter_48", "side_48", "quarter_96", "side_96")
+LIU_HUI_HELD_OUT_INDEPENDENT = ("side_24", "side_48", "side_96")   # each quarter follows from a side
+
+
+def liu_hui_table(sides: dict[int, int], quarters: dict[int, int]) -> dict[str, int]:
+    """The seven figures the text states, by name. The replay also yields the quarter square of
+    the hexagon, which the text does not state; it is left out."""
+    out = {f"side_{n}": v for n, v in sides.items()}
+    out.update({f"quarter_{n}": v for n, v in quarters.items() if n != 12})
+    req(sorted(out) == sorted(LIU_HUI_FIGURES), "liu hui table holds the seven figures")
+    return out
+
+
+def liu_hui_search(table: dict[str, int]) -> dict:
+    """Fix the remainder convention on the first figure alone, then test the survivors on the five
+    figures that follow. Returns the conventions that fit the first figure, those that also fit
+    every held-out figure, and the most held-out figures any other convention matches."""
+    replays = {(places, mode): liu_hui_table(*liu_hui_replay(places, mode))
+               for places in range(0, 6) for mode in ("floor", "nearest")}
+    calibrated = [c for c in sorted(replays) if all(replays[c][k] == table[k] for k in LIU_HUI_CALIBRATION)]
+    passing = [c for c in calibrated if all(replays[c][k] == table[k] for k in LIU_HUI_HELD_OUT)]
+    best_wrong = max(sum(replays[c][k] == table[k] for k in LIU_HUI_HELD_OUT) for c in sorted(replays) if c not in passing)
+    return {"conventions": len(replays), "calibrated": calibrated, "passing": passing, "best_wrong": best_wrong}
+
+
+def liu_hui_null_tables(table: dict[str, int], true_floor: dict[int, int], true_nearest: dict[int, int]) -> list:
+    """Tables that should not fit: each held-out figure moved by one unit in its last place, and the
+    two literal tables (true squared sides cut off, true squared sides rounded)."""
+    out = []
+    for key in LIU_HUI_HELD_OUT:
+        for step in (-1, 1):
+            altered = dict(table)
+            altered[key] += step
+            out.append(altered)
+    for true in (true_floor, true_nearest):
+        literal = dict(table)
+        for n in (24, 48, 96):
+            literal[f"side_{n}"] = true[n]
+        literal["quarter_48"], literal["quarter_96"] = true[24] // 4, true[48] // 4
+        out.append(literal)
+    return out
+
+
 def round_half_up(q, unit) -> Fraction:
     q, unit = Fraction(q), Fraction(unit)
     return ((q / unit + Fraction(1, 2)).__floor__()) * unit
@@ -243,6 +288,26 @@ def f1_liu_hui() -> dict:
     true_twelve = certain_floor((Iv(2 * SCALE, 2 * SCALE) - iv_sqrt(Iv(3 * SCALE, 3 * SCALE))).scale(10 ** 12))
     req(true_twelve == 267949192431 and true_twelve != LIU_HUI_SQUARED_SIDES[12], "f1 his 12-gon figure is not the true value cut off")
 
+    # Held-out test: fix the convention on the first figure alone, then test the five figures that follow.
+    table = liu_hui_table(LIU_HUI_SQUARED_SIDES, LIU_HUI_QUARTER_SQUARES)
+    found = liu_hui_search(table)
+    req(found["conventions"] == len(conventions), "f1 the held-out search covers the same conventions")
+    req(len(found["calibrated"]) == 4, "f1 four conventions fit the first figure alone")
+    req(found["passing"] == [(1, "floor")], "f1 one convention reproduces the five held-out figures")
+    req(found["best_wrong"] == 0, "f1 no other convention matches any held-out figure")
+    # Null panel: the same search on tables that should not fit.
+    sq, true_floor, true_nearest, n = Iv(SCALE, SCALE), {}, {}, 6
+    for _ in range(4):
+        sq = Iv(2 * SCALE, 2 * SCALE) - iv_sqrt(Iv(4 * SCALE, 4 * SCALE) - sq)
+        n *= 2
+        true_floor[n] = certain_floor(sq.scale(10 ** 12))
+        true_nearest[n] = certain_floor(sq.scale(2 * 10 ** 12) + Iv(SCALE, SCALE)) // 2
+    req(true_floor[12] == true_twelve, "f1 the two computations of the true 12-gon figure agree")
+    null_tables = liu_hui_null_tables(table, true_floor, true_nearest)
+    req(len(null_tables) == 12 and all(null != table for null in null_tables), "f1 twelve null tables, none the transmitted one")
+    null_fitted = sum(1 for null in null_tables if liu_hui_search(null)["passing"])
+    req(null_fitted == 0, "f1 no null table is fitted by any convention")
+
     # Transformation A: the result was fixed in decimals, at hundredths of a square cun.
     hundredth = Fraction(1, 100)
     rounded = round_half_up(LIU_HUI_AREA_192 + literal, hundredth)
@@ -288,6 +353,15 @@ def f1_liu_hui() -> dict:
             "convention": "long leg kept to one decimal place of a hu, every remainder cut off",
             "conventions_tested": len(conventions),
             "conventions_reproducing_all_seven": len(reproducing),
+            "conventions_fitting_the_first_figure_alone": len(found["calibrated"]),
+            "conventions_reproducing_the_held_out_figures": len(found["passing"]),
+            "held_out_figures": len(LIU_HUI_HELD_OUT),
+            "held_out_figures_reproduced": sum(1 for k in LIU_HUI_HELD_OUT
+                                               if liu_hui_table(*liu_hui_replay(*found["passing"][0]))[k] == table[k]),
+            "held_out_figures_not_derived_from_another": len(LIU_HUI_HELD_OUT_INDEPENDENT),
+            "most_held_out_figures_matched_by_another_convention": found["best_wrong"],
+            "null_tables_tested": len(null_tables),
+            "null_tables_fitted": null_fitted,
             "his_12_gon_squared_side": LIU_HUI_SQUARED_SIDES[12],
             "true_12_gon_squared_side_cut_off": true_twelve,
         },
@@ -297,8 +371,13 @@ def f1_liu_hui() -> dict:
             "rounded_to_hundredths": fstr(rounded),
             "his_stated_area": fstr(LIU_HUI_RESULT),
             "rounded_minus_192_gon": fstr(rounded - LIU_HUI_AREA_192),
-            "checks_passed": 4,
-            "checks_total": 4,
+            "transmitted_figures_reproduced": int(rounded == LIU_HUI_RESULT) + int(rounded - LIU_HUI_AREA_192 == LIU_HUI_ADDED),
+            "transmitted_figures_tested": 2,
+            "transmitted_figures_not_derived_from_another": 1,
+            "free_choices": 0,
+            "why_no_free_choice": "the rounding unit is the one the stated result 314 4/25 is written in",
+            "supporting_checks_passed": 4,
+            "supporting_checks_total": 4,
             "other_fractions_with_denominator_up_to_10_tested": nulls,
             "other_fractions_giving_his_result": 0,
         },
@@ -1058,9 +1137,13 @@ def law2b_records(cases: dict) -> dict:
             families_searched=["T2_AFFINE_BREGMAN", "T3_METRIC_CHART", "T7_ORDER_DOMAIN_RESIDUAL"],
             transform_family="T3_METRIC_CHART",
             preserved_invariant_core="one-third extrapolation from the 96-gon and 192-gon areas",
-            modified_hypotheses="result fixed at hundredths in the decimal chart; 36/625 is that result minus the 192-gon area",
-            transform_rank=1, transform_dof=1, held_out_constraints=4,
-            target_pass_count=f1["transformation_a"]["checks_passed"], target_total_count=f1["transformation_a"]["checks_total"],
+            modified_hypotheses=("result quoted to the nearest hundredth, the unit the stated result is written in; "
+                                 "36/625 is that result minus the 192-gon area; the added term and the stated area "
+                                 "are tied by the text's own sum and count as one constraint"),
+            transform_rank=1, transform_dof=f1["transformation_a"]["free_choices"],
+            held_out_constraints=f1["transformation_a"]["transmitted_figures_not_derived_from_another"],
+            target_pass_count=f1["transformation_a"]["transmitted_figures_reproduced"],
+            target_total_count=f1["transformation_a"]["transmitted_figures_tested"],
             null_false_passes=f1["transformation_a"]["other_fractions_giving_his_result"],
             null_total=f1["transformation_a"]["other_fractions_with_denominator_up_to_10_tested"]),
         "F1_liu_hui_working_figures": rescue(
@@ -1068,17 +1151,23 @@ def law2b_records(cases: dict) -> dict:
             families_searched=["T7_ORDER_DOMAIN_RESIDUAL"],
             transform_family="T7_ORDER_DOMAIN_RESIDUAL",
             preserved_invariant_core="his doubling step: quarter square, long leg, short leg, new squared side",
-            modified_hypotheses="long leg kept to one decimal place of a hu and every remainder cut off, as the text says",
-            transform_rank=1, transform_dof=2, held_out_constraints=replay["figures_tested"],
-            target_pass_count=replay["figures_in_the_text_reproduced"], target_total_count=replay["figures_tested"],
-            null_false_passes=replay["conventions_reproducing_all_seven"] - 1, null_total=replay["conventions_tested"] - 1),
+            modified_hypotheses=("long leg kept to one decimal place of a hu and every remainder cut off; the convention "
+                                 "is fixed on the first figure and tested on the five that follow, of which three "
+                                 "are not derived from another"),
+            transform_rank=1, transform_dof=2, held_out_constraints=replay["held_out_figures_not_derived_from_another"],
+            target_pass_count=replay["held_out_figures_reproduced"], target_total_count=replay["held_out_figures"],
+            null_false_passes=replay["null_tables_fitted"], null_total=replay["null_tables_tested"]),
         "F2_aryabhata_table": rescue(
             literal_failure_witness="entries 6 and 7 are one below and entries 16, 17, 18 one above the nearest whole number",
             families_searched=["T3_METRIC_CHART", "T6_SUBSPACE_PROJECTION", "T7_ORDER_DOMAIN_RESIDUAL"],
             transform_family="T7_ORDER_DOMAIN_RESIDUAL",
             preserved_invariant_core="each entry is the floor of the true value or one more",
-            modified_hypotheses="sines to 45 degrees and versed sines beyond; one rounding threshold between 0.7022 and 0.7205 instead of one half",
-            transform_rank=1, transform_dof=2, held_out_constraints=f2["table_transformation"]["entries_not_fixed_by_geometry"],
+            modified_hypotheses=("sines to 45 degrees and versed sines beyond; one rounding threshold between 0.7022 and 0.7205 "
+                                 "instead of one half; the constraints counted are the entries forced by the other 21 "
+                                 "when left out, which leaves aside the two that set the ends of the threshold window"),
+            transform_rank=1, transform_dof=2,
+            held_out_constraints=(f2["table_transformation"]["entries_not_fixed_by_geometry"]
+                                  - len(f2["table_transformation"]["one_entry_changes_still_fitting"])),
             target_pass_count=f2["table_transformation"]["entries_reproduced"],
             target_total_count=f2["table_transformation"]["entries_not_fixed_by_geometry"],
             null_false_passes=len(f2["table_transformation"]["one_entry_changes_still_fitting"]),

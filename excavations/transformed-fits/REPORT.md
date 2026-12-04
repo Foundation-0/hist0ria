@@ -42,6 +42,8 @@ He writes "the remaining fraction is discarded" nine times. He then gives the si
 
 **Computed: the replay.** His doubling step is: quarter the squared side; take the long leg by square root; subtract it from the radius; square that; add the quarter back. Twelve ways of keeping remainders were tried (zero to five decimal places of a *hu*, cut off or rounded). **Exactly one regenerates all seven figures in the table: keep the long leg to one decimal place of a *hu* and cut off every remainder.** The text itself says that below the *hu* one further place is kept, with ten as its denominator, and gives "two fifths of a *hu*" (source-checked). The differing digits are the trace of his procedure, not a mistake.
 
+**Computed: the held-out test.** Choosing the convention with all seven figures in view proves less than it seems. So the convention is fixed on the first figure alone, and the five figures that follow are predictions. Four conventions fit the first figure. One of the four reproduces all five that follow; no other convention matches even one of them. As a control, the same search was run on 12 tables that should not fit: each of the five figures moved by one unit in its last place, and the true values cut off or rounded. It fitted none. In the gate record the fit counts two free choices against three constraints, because two of the five held-out figures are quarters of a figure already counted.
+
 **The second mismatch.** One third of 105/625 is 35/625. He adds 36/625.
 
 **Computed: three transformations.**
@@ -52,6 +54,8 @@ He writes "the remaining fraction is discarded" nine times. He then gives the si
 
 A and B need no free choice. They do not exclude each other.
 
+In the gate record, A counts no free choice and one constraint. The rounding unit is the one his stated result is written in, and his added term and his stated area are tied by his own sum, so they count once. The 30 other fractions are the control.
+
 ## F2. Āryabhaṭa's sine table and his rule
 
 **The mismatch (computed; the same five are listed by Yano 2019, source-checked).** Against the true values rounded to the nearest whole number, entries 6 and 7 (1315, 1520) are one too small and entries 16, 17 and 18 (2978, 3084, 3177) are one too large.
@@ -60,7 +64,7 @@ A and B need no free choice. They do not exclude each other.
 
 - All 11 entries above 45° are the true value rounded *up*. Ordinary rounding fails at exactly 16, 17 and 18, which are the three whose fractions are below one half.
 - Read the entries above 45° as versed sines (radius minus sine, a quantity the same text tabulates). Then **one rule reproduces all 22 entries that geometry does not fix: count a fraction as a unit only when it is at least a threshold lying between 0.7022 and 0.7205.** No single threshold works if every entry is treated as a sine.
-- Control: changing any one entry by one unit breaks the rule, except the two entries that sit at the edges of the window (2 of 22).
+- Control: changing any one entry by one unit breaks the rule, except the two entries that sit at the edges of the window (2 of 22). Put the other way, 20 of the 22 entries are forced by the other 21 when left out. The gate record counts those 20 as constraints, against two free choices: the threshold, and the switch to versed sines above 45°.
 - A second account: build the table from 3438 and 1719 by half-arcs and complements in whole numbers. Of 18 procedures tried, the best (the half-chord formula, half-arcs to nearest, complements rounded up) gives 22 of 24 and misses entries 6 and 7; the runner-up gives 20. No procedure in the set regenerates the *correctly* rounded table (best 21), so the table is nearer to this construction than a correct table would be.
 
 **Computed: the rule.** Read literally, with divisor 225, the rule regenerates at most 7 of the 24 entries under every rounding tried. With the divisor 1 / (2(1 − cos 3.75°)), which lies between 233;31 and 233;32, it is an exact identity: the second difference of the sines is the sine times a constant. Along the recurrence the quantity s(n)² − s(n+1)·s(n−1) stays fixed, which is to say the rule is a rotation.
@@ -123,10 +127,15 @@ The first study left open whether the tangent-sphere identity for n+1 equal sphe
 2. **A fit is not an explanation.** The search found a 21-line Go board and an exclusion rule for Plutarch. The first is ruled out by the text and the second by the literature.
 3. **Read the source before fitting.** Three of the transmitted figures used in the first study were not what the source says.
 
+## Corrections
+
+- **3 December 2026, after first publication.** Three gate records counted more constraints than the evidence supports. The Liu Hui working-figures record counted all seven figures, though the convention had been chosen with all seven in view; it now uses the held-out test above (three constraints). The Liu Hui added-term record counted four checks as four constraints; two were the same transmitted fact and two were facts about π, not about the text. It now counts one. The Āryabhaṭa table record counted all 22 entries; it now counts the 20 that the others force. All five records still pass the gate. No finding changed.
+
 ## Limits
 
 - The seven transformation families of Law 2b were written for operators. Filing a rounding convention under "order and domain" or a change of notation under "chart" is my reading of them.
 - F5 and F6 rest on recalled figures.
+- The Āryabhaṭa rule record certifies a statement about a formula: with the corrected divisor the rule is an identity. Its 138 "constraints" are test instances of that identity, not transmitted figures, and any number of instances would pass.
 - No Lean formalisation. No mutation-testing run.
 
 ## What was run

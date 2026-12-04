@@ -78,6 +78,18 @@ def known_answers() -> None:
     check(mod.common_leading_digits(12345, 12399) == 3 and mod.common_leading_digits(5, 6) == 0, "common leading digits")
     # First doubling step by hand: leg sqrt(750000000000) = 866025.4..., short leg 133974.6, square 17949193445.16
     check(mod.liu_hui_replay(1, "floor")[0][12] == 250000000000 + 17949193445, "first step of the replay by hand")
+    # Held-out search: the first figure alone leaves four conventions, the five that follow leave one.
+    table = mod.liu_hui_table(mod.LIU_HUI_SQUARED_SIDES, mod.LIU_HUI_QUARTER_SQUARES)
+    found = mod.liu_hui_search(table)
+    check(found["conventions"] == 12 and found["calibrated"] == [(1, "floor"), (1, "nearest"), (2, "floor"), (2, "nearest")],
+          "four conventions fit the first figure")
+    check(found["passing"] == [(1, "floor")] and found["best_wrong"] == 0, "one convention passes the held-out figures")
+    nulls = mod.liu_hui_null_tables(table, {24: 1, 48: 2, 96: 3}, {24: 4, 48: 5, 96: 6})
+    check(len(nulls) == 12 and nulls[0]["side_24"] == table["side_24"] - 1 and nulls[9]["side_96"] == table["side_96"] + 1
+          and nulls[10]["side_48"] == 2 and nulls[11]["quarter_48"] == 1 and nulls[10]["side_12"] == table["side_12"],
+          "null tables: ten one-unit changes and two literal tables")
+    check(mod.liu_hui_search(mod.liu_hui_table(*mod.liu_hui_replay(2, "nearest")))["passing"] == [(2, "nearest")],
+          "the search finds a different convention when the table was made by one")
     check(mod.slip_types(25921, 161) == ["square"] and mod.slip_types(53, 106) == ["half"]
           and mod.slip_types(541, 481) == ["one_wedge"] and mod.slip_types(11521, 4825) == [], "slip types")
     check(mod.merged_digits((1, 2, 3), (3, 3)) is True and mod.merged_digits((1, 2, 3), (1, 6)) is False, "merged digits")
@@ -126,6 +138,11 @@ def must_fail_controls() -> None:
     # F1: a working figure that the replay does not give.
     must_fail("f1 wrong working figure",
               with_patch("LIU_HUI_SQUARED_SIDES", {**mod.LIU_HUI_SQUARED_SIDES, 24: 68148349467}, mod.f1_liu_hui))
+    must_fail("f1 last held-out figure off by one",
+              with_patch("LIU_HUI_SQUARED_SIDES", {**mod.LIU_HUI_SQUARED_SIDES, 96: 4282154011}, mod.f1_liu_hui))
+    must_fail("f1 a quarter square rounded instead of cut off",
+              with_patch("LIU_HUI_QUARTER_SQUARES", {**mod.LIU_HUI_QUARTER_SQUARES, 48: 17037087367}, mod.f1_liu_hui))
+    must_fail("f1 a table with a figure missing", lambda: mod.liu_hui_table({12: 1, 24: 2, 48: 3}, {24: 1, 48: 2, 96: 3}))
     # F3: with the fitting count in the note there is nothing to explain.
     must_fail("f3 note count that fits", with_patch("SHEN_KUO_NOTE_COUNT", 43, mod.f3_shen_kuo))
     must_fail("f3 an exact row figure", with_patch("SHEN_KUO_TRANSMITTED", {**mod.SHEN_KUO_TRANSMITTED, 19: 3 ** 19}, mod.f3_shen_kuo))
@@ -164,6 +181,11 @@ def certificate_controls() -> None:
         check(rec["target_pass_count"] == rec["target_total_count"], f"{name}: every target passes")
         check(10 * rec["null_false_passes"] <= rec["null_total"] and rec["null_total"] >= 10, f"{name}: control rate at most one in ten")
         check(rec["transform_family"] in rec["families_searched"], f"{name}: family used was searched")
+    shape = {name: (rec["transform_dof"], rec["held_out_constraints"], rec["target_pass_count"], rec["target_total_count"],
+                    rec["null_false_passes"], rec["null_total"]) for name, rec in records.items()}
+    check(shape["F1_liu_hui_added_term"] == (0, 1, 2, 2, 0, 30), "added-term record counts one constraint and no free choice")
+    check(shape["F1_liu_hui_working_figures"] == (2, 3, 5, 5, 0, 12), "working-figures record counts three held-out figures")
+    check(shape["F2_aryabhata_table"] == (2, 20, 22, 22, 2, 22), "sine-table record counts the twenty forced entries")
     tmp = tempfile.mkdtemp(prefix="transformed-fits-test-")
     try:
         shutil.copyfile(VERIFIER, os.path.join(tmp, "verify_transformed_fits.py"))
