@@ -56,6 +56,10 @@ req([(w["number"], w["string_implied"], w["exact_cut_off"]) for w in settled] ==
     "the two entries the pipe column settles")
 req(res["single_digit_changes_tried"] == res["single_digit_changes_caught"] == 2728, "single-digit changes")
 req(res["remainder_words"]["(none)"] == {"count": 3, "least": "0", "greatest": "0"}, "no word, no remainder")
+req(v.nearest_step(Fraction(v.BASE), 53) == 0 and v.nearest_step(Fraction(v.BASE * 2, 3), 53) == 31, "a fifth is 31 of 53 steps")
+req(v.nearest_step(Fraction(v.BASE * 2, 3), 12) == 7 and v.nearest_step(Fraction(v.BASE, 2), 12) == 0, "a fifth is 7 of 12 steps")
+req(res["equal_steps"] == {"k_th_pitch_on_step_31k_mod_53": True, "distinct_steps_among_first_53": 53,
+                           "transmitted_numbers_off_their_step": [settled[0]["name"]], "distinct_steps_with_12": 12}, "equal steps")
 
 # Must-fail controls: a changed table must not pass.
 def changed(fn):

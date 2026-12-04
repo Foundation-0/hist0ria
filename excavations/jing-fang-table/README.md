@@ -42,10 +42,11 @@ All sixty entries were parsed from the Chinese Wikisource transcription. **The t
 6. **Step by step, the rule mostly holds (Computed).** 48 of 59 numbers lie within one unit of two thirds or four thirds of the *transmitted* number before them; 52 of 59 once the two settled entries, Bailü and Nanshi are read from the string column. The other seven steps (23, 44, 45, 50, 57, 58, 59) are off by a unit or more. **Reading:** the table was computed one step at a time on the whole numbers kept, as the rule says, with no uniform treatment of remainders, and some figures were then damaged in copying.
 7. **The remainder words are ordered (Computed).** On the 53 self-consistent entries: no word means no remainder (3 entries); "slightly weak" and "weak" mean the true value is below the stated digits; "slightly strong", "a little strong", "strong", "half strong" and "greatly strong" mean it is above. "Slightly strong" covers 0.06 to 0.12 of the last place in 10 of its 11 entries, "half strong" 0.49 to 0.54, "greatly strong" 0.59 to 0.88. Two entries sit outside their word's range: Qibao (0.54, marked "slightly strong") and Lingyin (0.74 below, marked "weak").
 8. **The 53rd step (Computed).** 3⁵³ exceeds 2⁸⁴. The exact 53rd value is 2⁸⁴/3⁴², whole part 176,777; the table has 176,776 in both columns.
+9. **Fifty-three equal steps separate the table; twelve do not (Computed).** By whole-number comparison of powers, with no logarithms, the k-th pitch of the chain lands on step 31k mod 53 of an octave cut into 53 equal steps. The first 53 pitches fill all 53 steps once, and pitches 54 to 60 fall on the steps of pitches 1 to 7. With 12 equal steps only 12 of the sixty can be told apart. Of the sixty *transmitted* numbers, 59 land on their step. The one that does not is Jiexing, 119,103, the entry the string and pipe columns already convict; its repaired value 109,103 lands where it should.
 
 ## How this meets work elsewhere in the organisation
 
-- **`bayt-al-hikma`, `W17-BRIDGE-1` / Track S138** brackets powers without logarithms and compares 53 equal steps with 12 on al-Fārābī's ratios. Jing Fang's 53rd step is the same comparison, 3⁵³ against 2⁸⁴, and the table is sixty transmitted values of one such chain. **Reading**; the S138 code was not run here.
+- **`aletheia`, `studies/multimodal_historical_interposition`** has a zero-log operator for the nearest of N equal steps (`cmp_power`, `exact_nearest_tet_step_z`), and `bayt-al-hikma`'s tracker (`W17-BRIDGE-1`) uses the same idea to compare 53 equal steps with 12 on al-Fārābī's ratios. Run on Jing Fang's sixty transmitted numbers at aletheia `5fd1a24`, that function gives the result in item 9: step 31k mod 53 for 59 of 60, and Jiexing alone off its step (Computed, by hand, once; the verifier here carries its own copy of the comparison so the result does not depend on that file). Two checks that share no code, the table's own string column and a modern equal-step operator, name the same corrupt entry.
 - **`bayt-al-hikma` issue 24** plans a markup for lacunae and exact provenance in scientific manuscripts. This table is a small test case: seven places where a transcription disagrees with itself, two of which the text's own redundancy repairs.
 - **`cave-expedition`** treats a check as real only if changed inputs fail it (the refusal gate). The string column is that test, written into the table two thousand years ago: 2,728 of 2,728 changed digits are caught.
 - **`aletheia`**, domain pack for transmitted sources (pull request 145): a copying slip can be located by a redundant column instead of being fitted, which is a stronger footing than the "one-step neighbourhood" the pack now describes.
@@ -67,4 +68,14 @@ All sixty entries were parsed from the Chinese Wikisource transcription. **The t
 | `jing_fang_table.json` | The sixty entries as transcribed: name, number, what it generates and in which direction, days, pipe digits and remainder word, string figures. |
 | `verify_jing_fang_table.py` | The checks. `--check`, `--json`, `--write`. |
 | `test_verify_jing_fang_table.py` | Known answers, twelve changed tables that must fail, and the three interpreter modes. |
+
+To repeat the run with the organisation's operator, with a clone of `aletheia` beside this repository:
+
+```python
+import sys; sys.path.insert(0, "aletheia/studies/multimodal_historical_interposition")
+from fractions import Fraction
+import verify_multimodal_interposition as team
+team.exact_nearest_tet_step_z(Fraction(177147, 119103), 53)   # 30; the chain puts this pitch on step 37
+team.exact_nearest_tet_step_z(Fraction(177147, 109103), 53)   # 37
+```
 | `jing_fang_table_certificate.json` | The results, with SHA-256 digests. |

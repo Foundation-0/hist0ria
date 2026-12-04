@@ -124,6 +124,24 @@ def convention(order: list[dict], places: int, carry: str, show: str) -> list[in
     return out
 
 
+def nearest_step(value: Fraction, divisions: int) -> int:
+    """The nearest of `divisions` equal steps of the octave to the pitch BASE / value, by whole-number
+    comparison of powers only. Returns 0 to divisions - 1."""
+    req(value > 0 and is_int(divisions) and 0 < divisions <= 60, "nearest_step arguments")
+    r = Fraction(BASE) / value
+    while r >= 2:
+        r /= 2
+    while r < 1:
+        r *= 2
+    num, den = r.numerator ** divisions, r.denominator ** divisions
+    k = 0
+    while num >= 2 ** (k + 1) * den:
+        k += 1
+    if num * num >= 2 ** (2 * k + 1) * den * den:
+        k += 1
+    return k % divisions
+
+
 def build(rows: list[dict]) -> dict:
     validate(rows)
     order = chain(rows)
@@ -214,6 +232,16 @@ def build(rows: list[dict]) -> dict:
                 caught += int(digits[:pos] + d + digits[pos + 1:]) != implied[k]
     req(mutants > 0 and caught == mutants, "a changed digit went unnoticed")
 
+    # 10. Fifty-three equal steps of the octave against twelve.
+    steps_exact = [nearest_step(x, 53) for x in exact]
+    req(steps_exact == [31 * k % 53 for k in range(60)], "the k-th pitch must land on step 31k mod 53")
+    req(len(set(steps_exact[:53])) == 53 and steps_exact[53:] == steps_exact[:7], "53 distinct steps, then 7 repeats")
+    off_step = [order[k]["name"] for k in range(60) if nearest_step(Fraction(numbers[k]), 53) != steps_exact[k]]
+    req(off_step == [order[20]["name"]] and nearest_step(Fraction(repaired[20]), 53) == steps_exact[20],
+        "only the corrupt number leaves its step, and its repair returns to it")
+    twelve = len({nearest_step(x, 12) for x in exact})
+    req(twelve == 12, "twelve equal steps tell only twelve of the sixty apart")
+
     # 9. The 53rd step and the comma.
     req(3 ** 53 > 2 ** 84 and order[53]["number"] == 176776 and rnd(exact[53], "floor") == 176777, "the 53rd step")
     return {
@@ -236,6 +264,8 @@ def build(rows: list[dict]) -> dict:
         "single_digit_changes_tried": mutants,
         "single_digit_changes_caught": caught,
         "step_53": {"number": 176776, "exact_cut_off": 176777, "three_to_53_exceeds_two_to_84": True},
+        "equal_steps": {"k_th_pitch_on_step_31k_mod_53": True, "distinct_steps_among_first_53": 53,
+                        "transmitted_numbers_off_their_step": off_step, "distinct_steps_with_12": twelve},
         "novelty": "N0",
     }
 
