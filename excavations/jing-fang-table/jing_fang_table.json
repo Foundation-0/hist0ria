@@ -1,0 +1,1090 @@
+{
+ "source": "Later Han treatise on pitch pipes and the calendar, part 1 (Hou Han shu, treatise 1), Chinese Wikisource",
+ "url": "https://zh.wikisource.org/wiki/後漢書/卷91",
+ "read": "2026-12-03",
+ "raw_wikitext_bytes": 21676,
+ "raw_wikitext_sha256": "19156feb675f4a1ccc1e3525bfb3ff9958bea41f071b053a494d0c7aed66482e",
+ "note": "Typed from the transcription above by a parser of Chinese numerals. Not collated with a printed edition.",
+ "rows": [
+  {
+   "name": "黃鐘",
+   "number": 177147,
+   "generates": "林鐘",
+   "direction": "down",
+   "days": 1,
+   "pipe": [
+    9,
+    0,
+    0
+   ],
+   "pipe_mark": "",
+   "string": [
+    9,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "色育",
+   "number": 176776,
+   "generates": "謙待",
+   "direction": "down",
+   "days": 6,
+   "pipe": [
+    8,
+    9,
+    8
+   ],
+   "pipe_mark": "微強",
+   "string": [
+    8,
+    9,
+    15973
+   ]
+  },
+  {
+   "name": "執始",
+   "number": 174762,
+   "generates": "去滅",
+   "direction": "down",
+   "days": 6,
+   "pipe": [
+    8,
+    8,
+    7
+   ],
+   "pipe_mark": "大強",
+   "string": [
+    8,
+    8,
+    15516
+   ]
+  },
+  {
+   "name": "丙盛",
+   "number": 172410,
+   "generates": "安度",
+   "direction": "down",
+   "days": 6,
+   "pipe": [
+    8,
+    7,
+    6
+   ],
+   "pipe_mark": "微弱",
+   "string": [
+    8,
+    7,
+    11679
+   ]
+  },
+  {
+   "name": "分動",
+   "number": 170089,
+   "generates": "歸嘉",
+   "direction": "down",
+   "days": 6,
+   "pipe": [
+    8,
+    6,
+    4
+   ],
+   "pipe_mark": "強",
+   "string": [
+    8,
+    6,
+    8152
+   ]
+  },
+  {
+   "name": "質末",
+   "number": 167800,
+   "generates": "否與",
+   "direction": "down",
+   "days": 6,
+   "pipe": [
+    8,
+    5,
+    2
+   ],
+   "pipe_mark": "強",
+   "string": [
+    8,
+    5,
+    4945
+   ]
+  },
+  {
+   "name": "大呂",
+   "number": 165888,
+   "generates": "夷則",
+   "direction": "down",
+   "days": 8,
+   "pipe": [
+    8,
+    4,
+    3
+   ],
+   "pipe_mark": "弱",
+   "string": [
+    8,
+    4,
+    5508
+   ]
+  },
+  {
+   "name": "分否",
+   "number": 163654,
+   "generates": "解形",
+   "direction": "down",
+   "days": 8,
+   "pipe": [
+    8,
+    3,
+    1
+   ],
+   "pipe_mark": "強",
+   "string": [
+    8,
+    3,
+    2851
+   ]
+  },
+  {
+   "name": "凌陰",
+   "number": 161452,
+   "generates": "去南",
+   "direction": "down",
+   "days": 8,
+   "pipe": [
+    8,
+    2,
+    1
+   ],
+   "pipe_mark": "弱",
+   "string": [
+    8,
+    2,
+    514
+   ]
+  },
+  {
+   "name": "少出",
+   "number": 159280,
+   "generates": "分積",
+   "direction": "down",
+   "days": 6,
+   "pipe": [
+    8,
+    0,
+    9
+   ],
+   "pipe_mark": "強",
+   "string": [
+    8,
+    0,
+    18160
+   ]
+  },
+  {
+   "name": "太蔟",
+   "number": 157464,
+   "generates": "南呂",
+   "direction": "down",
+   "days": 1,
+   "pipe": [
+    8,
+    0,
+    0
+   ],
+   "pipe_mark": "",
+   "string": [
+    8,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "未知",
+   "number": 157134,
+   "generates": "白呂",
+   "direction": "down",
+   "days": 6,
+   "pipe": [
+    7,
+    9,
+    8
+   ],
+   "pipe_mark": "強",
+   "string": [
+    7,
+    9,
+    16383
+   ]
+  },
+  {
+   "name": "時息",
+   "number": 155344,
+   "generates": "結躬",
+   "direction": "down",
+   "days": 6,
+   "pipe": [
+    7,
+    8,
+    9
+   ],
+   "pipe_mark": "少強",
+   "string": [
+    7,
+    8,
+    18166
+   ]
+  },
+  {
+   "name": "屈齊",
+   "number": 153253,
+   "generates": "歸期",
+   "direction": "down",
+   "days": 6,
+   "pipe": [
+    7,
+    7,
+    9
+   ],
+   "pipe_mark": "弱",
+   "string": [
+    7,
+    7,
+    16939
+   ]
+  },
+  {
+   "name": "隨期",
+   "number": 151190,
+   "generates": "未卯",
+   "direction": "down",
+   "days": 6,
+   "pipe": [
+    7,
+    6,
+    8
+   ],
+   "pipe_mark": "強",
+   "string": [
+    7,
+    6,
+    15992
+   ]
+  },
+  {
+   "name": "形晉",
+   "number": 149155,
+   "generates": "夷汗",
+   "direction": "down",
+   "days": 6,
+   "pipe": [
+    7,
+    5,
+    8
+   ],
+   "pipe_mark": "弱",
+   "string": [
+    7,
+    5,
+    15325
+   ]
+  },
+  {
+   "name": "夾鐘",
+   "number": 147456,
+   "generates": "無射",
+   "direction": "down",
+   "days": 6,
+   "pipe": [
+    7,
+    4,
+    9
+   ],
+   "pipe_mark": "強",
+   "string": [
+    7,
+    4,
+    18018
+   ]
+  },
+  {
+   "name": "開時",
+   "number": 145470,
+   "generates": "閉掩",
+   "direction": "down",
+   "days": 8,
+   "pipe": [
+    7,
+    3,
+    9
+   ],
+   "pipe_mark": "微強",
+   "string": [
+    7,
+    3,
+    17841
+   ]
+  },
+  {
+   "name": "族嘉",
+   "number": 143513,
+   "generates": "鄰齊",
+   "direction": "down",
+   "days": 8,
+   "pipe": [
+    7,
+    2,
+    9
+   ],
+   "pipe_mark": "微強",
+   "string": [
+    7,
+    2,
+    17954
+   ]
+  },
+  {
+   "name": "爭南",
+   "number": 141582,
+   "generates": "期保",
+   "direction": "down",
+   "days": 8,
+   "pipe": [
+    7,
+    1,
+    9
+   ],
+   "pipe_mark": "強",
+   "string": [
+    7,
+    1,
+    18327
+   ]
+  },
+  {
+   "name": "姑洗",
+   "number": 139968,
+   "generates": "應鐘",
+   "direction": "down",
+   "days": 1,
+   "pipe": [
+    7,
+    1,
+    1
+   ],
+   "pipe_mark": "微強",
+   "string": [
+    7,
+    1,
+    2187
+   ]
+  },
+  {
+   "name": "南授",
+   "number": 139670,
+   "generates": "分烏",
+   "direction": "down",
+   "days": 6,
+   "pipe": [
+    7,
+    0,
+    9
+   ],
+   "pipe_mark": "大強",
+   "string": [
+    7,
+    0,
+    18930
+   ]
+  },
+  {
+   "name": "變虞",
+   "number": 138084,
+   "generates": "遲內",
+   "direction": "down",
+   "days": 6,
+   "pipe": [
+    7,
+    0,
+    1
+   ],
+   "pipe_mark": "半強",
+   "string": [
+    7,
+    0,
+    3030
+   ]
+  },
+  {
+   "name": "路時",
+   "number": 136225,
+   "generates": "未育",
+   "direction": "down",
+   "days": 6,
+   "pipe": [
+    6,
+    9,
+    2
+   ],
+   "pipe_mark": "微強",
+   "string": [
+    6,
+    9,
+    4123
+   ]
+  },
+  {
+   "name": "形始",
+   "number": 134392,
+   "generates": "遲時",
+   "direction": "down",
+   "days": 5,
+   "pipe": [
+    6,
+    8,
+    3
+   ],
+   "pipe_mark": "弱",
+   "string": [
+    6,
+    8,
+    5476
+   ]
+  },
+  {
+   "name": "依行",
+   "number": 132582,
+   "generates": "色育",
+   "direction": "up",
+   "days": 7,
+   "pipe": [
+    6,
+    7,
+    3
+   ],
+   "pipe_mark": "大強",
+   "string": [
+    6,
+    7,
+    7059
+   ]
+  },
+  {
+   "name": "中呂",
+   "number": 131072,
+   "generates": "執始",
+   "direction": "up",
+   "days": 8,
+   "pipe": [
+    6,
+    6,
+    6
+   ],
+   "pipe_mark": "弱",
+   "string": [
+    6,
+    6,
+    11642
+   ]
+  },
+  {
+   "name": "南中",
+   "number": 129308,
+   "generates": "丙盛",
+   "direction": "up",
+   "days": 7,
+   "pipe": [
+    6,
+    5,
+    7
+   ],
+   "pipe_mark": "微弱",
+   "string": [
+    6,
+    5,
+    13685
+   ]
+  },
+  {
+   "name": "內負",
+   "number": 127567,
+   "generates": "分動",
+   "direction": "up",
+   "days": 8,
+   "pipe": [
+    6,
+    4,
+    8
+   ],
+   "pipe_mark": "強",
+   "string": [
+    6,
+    4,
+    15958
+   ]
+  },
+  {
+   "name": "物應",
+   "number": 125850,
+   "generates": "質末",
+   "direction": "up",
+   "days": 7,
+   "pipe": [
+    6,
+    3,
+    9
+   ],
+   "pipe_mark": "強",
+   "string": [
+    6,
+    3,
+    18471
+   ]
+  },
+  {
+   "name": "蕤賓",
+   "number": 124416,
+   "generates": "大呂",
+   "direction": "up",
+   "days": 1,
+   "pipe": [
+    6,
+    3,
+    2
+   ],
+   "pipe_mark": "微強",
+   "string": [
+    6,
+    3,
+    4131
+   ]
+  },
+  {
+   "name": "南事",
+   "number": 124154,
+   "generates": null,
+   "direction": "down",
+   "days": 7,
+   "pipe": [
+    6,
+    3,
+    1
+   ],
+   "pipe_mark": "弱",
+   "string": [
+    6,
+    3,
+    1531
+   ]
+  },
+  {
+   "name": "盛變",
+   "number": 122741,
+   "generates": "分否",
+   "direction": "up",
+   "days": 7,
+   "pipe": [
+    6,
+    2,
+    3
+   ],
+   "pipe_mark": "大強",
+   "string": [
+    6,
+    2,
+    7064
+   ]
+  },
+  {
+   "name": "離宮",
+   "number": 121819,
+   "generates": "凌陰",
+   "direction": "up",
+   "days": 7,
+   "pipe": [
+    6,
+    1,
+    5
+   ],
+   "pipe_mark": "微強",
+   "string": [
+    6,
+    1,
+    10227
+   ]
+  },
+  {
+   "name": "制時",
+   "number": 119460,
+   "generates": "少出",
+   "direction": "up",
+   "days": 8,
+   "pipe": [
+    6,
+    0,
+    7
+   ],
+   "pipe_mark": "弱",
+   "string": [
+    6,
+    0,
+    13620
+   ]
+  },
+  {
+   "name": "林鐘",
+   "number": 118098,
+   "generates": "太蔟",
+   "direction": "up",
+   "days": 1,
+   "pipe": [
+    6,
+    0,
+    0
+   ],
+   "pipe_mark": "",
+   "string": [
+    6,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "謙待",
+   "number": 117851,
+   "generates": "未知",
+   "direction": "up",
+   "days": 5,
+   "pipe": [
+    5,
+    9,
+    9
+   ],
+   "pipe_mark": "弱",
+   "string": [
+    5,
+    9,
+    17213
+   ]
+  },
+  {
+   "name": "去滅",
+   "number": 116508,
+   "generates": "時息",
+   "direction": "up",
+   "days": 7,
+   "pipe": [
+    5,
+    9,
+    2
+   ],
+   "pipe_mark": "弱",
+   "string": [
+    5,
+    9,
+    3783
+   ]
+  },
+  {
+   "name": "安度",
+   "number": 114940,
+   "generates": "屈齊",
+   "direction": "up",
+   "days": 6,
+   "pipe": [
+    5,
+    8,
+    4
+   ],
+   "pipe_mark": "弱",
+   "string": [
+    5,
+    8,
+    7786
+   ]
+  },
+  {
+   "name": "歸嘉",
+   "number": 113393,
+   "generates": "隨期",
+   "direction": "up",
+   "days": 6,
+   "pipe": [
+    5,
+    7,
+    6
+   ],
+   "pipe_mark": "微強",
+   "string": [
+    5,
+    7,
+    11999
+   ]
+  },
+  {
+   "name": "否與",
+   "number": 111867,
+   "generates": "形晉",
+   "direction": "up",
+   "days": 5,
+   "pipe": [
+    5,
+    6,
+    8
+   ],
+   "pipe_mark": "強",
+   "string": [
+    5,
+    6,
+    16422
+   ]
+  },
+  {
+   "name": "夷則",
+   "number": 110592,
+   "generates": "夾鐘",
+   "direction": "up",
+   "days": 8,
+   "pipe": [
+    5,
+    6,
+    2
+   ],
+   "pipe_mark": "弱",
+   "string": [
+    5,
+    6,
+    3672
+   ]
+  },
+  {
+   "name": "解形",
+   "number": 119103,
+   "generates": "開時",
+   "direction": "up",
+   "days": 8,
+   "pipe": [
+    5,
+    5,
+    4
+   ],
+   "pipe_mark": "強",
+   "string": [
+    5,
+    5,
+    8465
+   ]
+  },
+  {
+   "name": "去南",
+   "number": 107635,
+   "generates": "族嘉",
+   "direction": "up",
+   "days": 8,
+   "pipe": [
+    5,
+    4,
+    6
+   ],
+   "pipe_mark": "大強",
+   "string": [
+    5,
+    4,
+    13468
+   ]
+  },
+  {
+   "name": "分積",
+   "number": 106188,
+   "generates": "爭南",
+   "direction": "up",
+   "days": 7,
+   "pipe": [
+    5,
+    3,
+    9
+   ],
+   "pipe_mark": "半強",
+   "string": [
+    5,
+    3,
+    18681
+   ]
+  },
+  {
+   "name": "南呂",
+   "number": 104976,
+   "generates": "姑洗",
+   "direction": "up",
+   "days": 1,
+   "pipe": [
+    5,
+    3,
+    3
+   ],
+   "pipe_mark": "強",
+   "string": [
+    5,
+    3,
+    6561
+   ]
+  },
+  {
+   "name": "白呂",
+   "number": 104756,
+   "generates": "南授",
+   "direction": "up",
+   "days": 5,
+   "pipe": [
+    5,
+    3,
+    2
+   ],
+   "pipe_mark": "強",
+   "string": [
+    5,
+    3,
+    4371
+   ]
+  },
+  {
+   "name": "結躬",
+   "number": 103563,
+   "generates": "變虞",
+   "direction": "up",
+   "days": 6,
+   "pipe": [
+    5,
+    2,
+    6
+   ],
+   "pipe_mark": "少強",
+   "string": [
+    5,
+    2,
+    12114
+   ]
+  },
+  {
+   "name": "歸期",
+   "number": 102169,
+   "generates": "路時",
+   "direction": "up",
+   "days": 6,
+   "pipe": [
+    5,
+    1,
+    9
+   ],
+   "pipe_mark": "微強",
+   "string": [
+    5,
+    1,
+    17857
+   ]
+  },
+  {
+   "name": "未卯",
+   "number": 100794,
+   "generates": "形始",
+   "direction": "up",
+   "days": 6,
+   "pipe": [
+    5,
+    1,
+    2
+   ],
+   "pipe_mark": "微強",
+   "string": [
+    5,
+    1,
+    4087
+   ]
+  },
+  {
+   "name": "夷汗",
+   "number": 99437,
+   "generates": "依行",
+   "direction": "up",
+   "days": 7,
+   "pipe": [
+    5,
+    0,
+    5
+   ],
+   "pipe_mark": "強",
+   "string": [
+    5,
+    0,
+    10220
+   ]
+  },
+  {
+   "name": "無射",
+   "number": 98304,
+   "generates": "中呂",
+   "direction": "up",
+   "days": 8,
+   "pipe": [
+    4,
+    9,
+    9
+   ],
+   "pipe_mark": "強",
+   "string": [
+    4,
+    9,
+    18573
+   ]
+  },
+  {
+   "name": "閉掩",
+   "number": 96980,
+   "generates": "南中",
+   "direction": "up",
+   "days": 8,
+   "pipe": [
+    4,
+    9,
+    3
+   ],
+   "pipe_mark": "弱",
+   "string": [
+    4,
+    9,
+    5333
+   ]
+  },
+  {
+   "name": "鄰齊",
+   "number": 95675,
+   "generates": "內負",
+   "direction": "up",
+   "days": 7,
+   "pipe": [
+    4,
+    8,
+    6
+   ],
+   "pipe_mark": "微強",
+   "string": [
+    4,
+    8,
+    11966
+   ]
+  },
+  {
+   "name": "期保",
+   "number": 94388,
+   "generates": "物應",
+   "direction": "up",
+   "days": 8,
+   "pipe": [
+    4,
+    7,
+    9
+   ],
+   "pipe_mark": "微強",
+   "string": [
+    4,
+    7,
+    18779
+   ]
+  },
+  {
+   "name": "應鐘",
+   "number": 93312,
+   "generates": "蕤賓",
+   "direction": "up",
+   "days": 1,
+   "pipe": [
+    4,
+    7,
+    4
+   ],
+   "pipe_mark": "微強",
+   "string": [
+    4,
+    7,
+    8019
+   ]
+  },
+  {
+   "name": "分烏",
+   "number": 93117,
+   "generates": "南事",
+   "direction": "up",
+   "days": 7,
+   "pipe": [
+    4,
+    7,
+    3
+   ],
+   "pipe_mark": "微強",
+   "string": [
+    4,
+    7,
+    6059
+   ]
+  },
+  {
+   "name": "遲內",
+   "number": 92056,
+   "generates": "盛變",
+   "direction": "up",
+   "days": 8,
+   "pipe": [
+    4,
+    6,
+    8
+   ],
+   "pipe_mark": "弱",
+   "string": [
+    4,
+    6,
+    15142
+   ]
+  },
+  {
+   "name": "未育",
+   "number": 90817,
+   "generates": "離宮",
+   "direction": "up",
+   "days": 8,
+   "pipe": [
+    4,
+    6,
+    1
+   ],
+   "pipe_mark": "少強",
+   "string": [
+    4,
+    6,
+    2752
+   ]
+  },
+  {
+   "name": "遲時",
+   "number": 89595,
+   "generates": "制時",
+   "direction": "up",
+   "days": 6,
+   "pipe": [
+    4,
+    5,
+    5
+   ],
+   "pipe_mark": "強",
+   "string": [
+    4,
+    5,
+    10215
+   ]
+  }
+ ]
+}
