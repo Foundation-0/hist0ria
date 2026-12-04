@@ -13,7 +13,7 @@ Where a number handed down in a source disagrees with the number computed today,
 | F3 Shen Kuo, 1088 | "52" where 43 fits; three long figures are not powers of three | **One figure is a single dropped character.** Two are corrupt with no simple cause. The 52 is contradicted by the same note. | Not submitted |
 | F4 Plutarch on Hipparchus | 310,952 where the model gives 310,954 | Two candidates; **one is the published explanation**, the other fits exactly but is rejected in the literature | Not submitted |
 | F5 Plimpton 322 | Six cells differ from the generating rule | **Five are single-step slips** (one wedge, a square, a half, two merged places). One has no explanation in the set tried. | Not submitted |
-| F6 Jing Fang, 1st century BCE | 176,776 where the exact value is 176,777 and a fraction | **One convention out of 26 gives it**, and predicts four more figures that can be checked | Not submitted |
+| F6 Jing Fang, 1st century BCE | 176,776 where the exact value is 176,777 and a fraction | **One convention out of 26 gives it**, and predicts four more figures that can be checked. *Update: checked against the source; one of the four is right. Withdrawn.* | Not submitted |
 | F7 A 2016 paper on Babylonian tablets | Printed crossing time differs from the exact one in the fifth place | **Resolved.** The velocity was cut at the place the paper prints it. | Certified |
 | F8 A lead left open in the first study | Is the tangent-sphere identity the same as the radius-ratio identity in `incentre-lattices`? | **Yes for the simplex rows.** The values agree to the four places printed. | Not applicable |
 
@@ -112,6 +112,8 @@ Neither is certified. Nothing else in the text can tell them apart.
 ## F6. Jing Fang's 53rd pitch
 
 **The transmitted figure is recalled.** Computed: after 53 steps of two thirds or four thirds from 177,147 the exact length is 2⁸⁴/3⁴², whole part 176,777. Of 26 ways to keep remainders, one gives 176,776: lengths kept in 27ths and cut off at each step. If that is right, four other steps must read one less than the exact value: step 29 (90,816), step 52 (132,582), step 56 (104,756) and step 57 (139,675). The *Hou Han shu* lists all sixty; that is the test.
+
+*Update, 3 December 2026: the test was run and the candidate failed.* The source confirms 176,776. Of the four further figures, the source has 132,582 as predicted; 90,817 where 90,816 was predicted; 139,670 in the number column and 139,674 in the string column where 139,675 was predicted; and 104,756 in the number column but 104,757 in the string column. No single convention in a wider family of 41 reproduces the table (best 45 of 60). The candidate is withdrawn; the sentence above is left as written. The full table and the checks are in `excavations/jing-fang-table` (pull request 4).
 
 ## F7. A modern rounding
 
