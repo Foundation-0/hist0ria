@@ -1,6 +1,6 @@
 # Jing Fang's sixty pitches: a table that checks itself
 
-**Status: exploration. Written by an AI agent. Not reviewed by a person. Novelty `N0`: nothing here is claimed as new, and no prior-art search was made.**
+**Exploratory study.** The transcription and its arithmetic are reproducible. The history of the readings is uncertain.
 
 ```bash
 python3 -I -B excavations/jing-fang-table/verify_jing_fang_table.py --check
@@ -14,7 +14,7 @@ The first prints one `PASS JING_FANG_TABLE` line. The second prints nothing. Sta
 | Label | Meaning |
 |---|---|
 | **Computed** | Recomputed by `verify_jing_fang_table.py` from the transcription in `jing_fang_table.json`. |
-| **Source-checked** | Read in the named source on 3 December 2026. |
+| **Source-checked** | Checked in the named text or scan. |
 | **Recalled** | From the author's memory. Not checked. |
 | **Reading** | An interpretation. Not a result. |
 
@@ -30,19 +30,41 @@ Each entry then gives the same quantity three times:
 | Pipe | 8 *cun* 9 *fen*, small part 8, "slightly strong" | two decimal places and a word for the remainder |
 | String | 8 *chi* 9 *cun* and 15,973 | a quotient and a numerator over 19,683 |
 
-All sixty entries were parsed from the Chinese Wikisource transcription. **The transcription was not collated with a printed edition.** Every count below is a statement about that transcription; a disagreement between columns may be a slip of Wikisource and not of the received text.
+All sixty entries come from the Chinese Wikisource transcription. The counts describe that transcription. We compared four entries to printed commentary. A full collation remains open.
 
 ## What was found
 
 1. **The table checks itself (Computed).** Ten times the number equals 19,683 times the string's quotient plus its numerator in 53 of 60 entries. The seven that fail are Jiexing, Ligong, Weimao, Bailü, Nanshou, Fenwu and Nanshi. Of 2,728 single-digit changes to the 53 good numbers, the string column catches every one: the two columns write one number in two notations, and a one-character slip in one is never a valid reading in the other.
-2. **A third witness settles two of the seven (Computed).** For Jiexing the number reads 119,103 and the string stands for 109,103; for Ligong 121,819 against 121,089. In both, the pipe digits agree with the string's value and not with the number, and the string's value is the exact value cut off. The number column is the corrupt one. For the other five the pipe column is too coarse to choose.
+2. **The pipe digits support two changes (Computed).** Under a floor convention they favor the string values for Jiexing and Ligong. Both also equal the floor of the exact recurrence. A weak mark can signify a value below the displayed digits, so the vote depends on the convention.
 3. **The literal readings fail (Computed).** 39 of 60 numbers equal the exact value cut off; 38 equal it rounded. Seventeen of the 53 self-consistent entries are more than half a unit from the exact value, so the table was not made by rounding exact values.
 4. **No single remainder convention fits (Computed).** Of 41 declared conventions (the value carried in units of 1/3⁰ to 1/3⁶, remainders cut off, rounded or raised, shown cut off or rounded, and the two exact readings), the best reproduces 45 of 60, counting a match with either column.
 5. **A prediction made from one number failed (Computed).** `excavations/transformed-fits`, case F6, found one convention that gives the recalled figure 176,776 and wrote down four further figures it implied, before the source was read. The source confirms 176,776 (Source-checked). Of the four, one is right (132,582), two are wrong (90,817 where 90,816 was predicted; 139,670 or 139,674 where 139,675 was), and one is right in the number column and wrong in the string column. **That candidate is withdrawn.** It is the case the Aletheia domain pack warns about: one number explained by one free choice.
-6. **Step by step, the rule mostly holds (Computed).** 48 of 59 numbers lie within one unit of two thirds or four thirds of the *transmitted* number before them; 52 of 59 once the two settled entries, Bailü and Nanshi are read from the string column. The other seven steps (23, 44, 45, 50, 57, 58, 59) are off by a unit or more. **Reading:** the table was computed one step at a time on the whole numbers kept, as the rule says, with no uniform treatment of remainders, and some figures were then damaged in copying.
+6. **Adjacent steps (Computed).** For 48 of 59 transitions the absolute error is strictly below one unit. Substituting the string values at 20 and 30 gives 52 of 59, with failures at 23, 44, 45, 50, 57, 58 and 59. Substituting 56 and 59 as well gives the same score but failures at 23, 44, 45, 50, 56, 57 and 58.
 7. **The remainder words are ordered (Computed).** On the 53 self-consistent entries: no word means no remainder (3 entries); "slightly weak" and "weak" mean the true value is below the stated digits; "slightly strong", "a little strong", "strong", "half strong" and "greatly strong" mean it is above. "Slightly strong" covers 0.06 to 0.12 of the last place in 10 of its 11 entries, "half strong" 0.49 to 0.54, "greatly strong" 0.59 to 0.88. Two entries sit outside their word's range: Qibao (0.54, marked "slightly strong") and Lingyin (0.74 below, marked "weak").
 8. **The 53rd step (Computed).** 3⁵³ exceeds 2⁸⁴. The exact 53rd value is 2⁸⁴/3⁴², whole part 176,777; the table has 176,776 in both columns.
 9. **Fifty-three equal steps separate the table; twelve do not (Computed).** By whole-number comparison of powers, with no logarithms, the k-th pitch of the chain lands on step 31k mod 53 of an octave cut into 53 equal steps. The first 53 pitches fill all 53 steps once, and pitches 54 to 60 fall on the steps of pitches 1 to 7. With 12 equal steps only 12 of the sixty can be told apart. Of the sixty *transmitted* numbers, 59 land on their step. The one that does not is Jiexing, 119,103, the entry the string and pipe columns already convict; its repaired value 109,103 lands where it should.
+
+## Printed corrections and the four-way tie
+
+[《後漢書注補正》, juan 8, printed p. 108, image 113](https://upload.wikimedia.org/wikipedia/commons/5/5f/NLC416-06jh008859-2059_%E5%BE%8C%E6%BC%A2%E6%9B%B8%E6%B3%A8%E8%A3%9C%E6%AD%A3.pdf#page=113) already proposes both changes supported by the pipe digits. The last column interprets the printed notes. Step numbers start at zero with 黃鐘.
+
+| Step | Name | Number | String implies | Printed proposal |
+|---:|---|---:|---:|---:|
+| 20 | 解形 | 119103 | 109103 | 109103 |
+| 30 | 離宮 | 121819 | 121089 | 121089 |
+| 44 | 分積 | 106188 | 106188 | 106187 |
+| 58 | 分烏 | 93117 | 93116 | 93116 |
+
+At **step 44** both columns give 106188. The note questions the last digit. A shared error can survive the single-digit check. The commentator may have recomputed the same rule, so these proposals document prior interpretation without providing independent measurements.
+
+**Computed.** Start at 177147. At each edge take a = 2 downward or 4 upward and allow exactly the integers y with `|3y − ax| < 3`. Charge one point for each disagreement with the number and one for each disagreement with the string value. The verifier keeps all cheapest predecessors of each y. Any more expensive prefix ending at y has the same possible continuations and cannot be optimal.
+
+**Four paths tie at 13 disagreements.** Each replaces 20 → 109103, 23 → 129307, 30 → 121089, 57 → 139674 and 58 → 93116. The remaining edits form all four combinations of two choices.
+
+* At 44 choose 106186 or 106187.
+* Change either 49 → 111866 or 50 → 149156.
+
+The note at 44 favors the second value and leaves the 49/50 choice open. Doubling either column’s weight preserves the four paths. Scoring the number alone yields 24 paths. This exploratory model assumes correct directions and local rounding. It leaves the source untouched.
 
 ## How this meets work elsewhere in the organisation
 
@@ -53,7 +75,7 @@ All sixty entries were parsed from the Chinese Wikisource transcription. **The t
 
 ## What this does not show
 
-- That any disagreement is in the received text and not in the Wikisource transcription. A printed edition has to be read.
+- Where an error entered the transmission. A comparison of four notes leaves the rest of the edition unchecked.
 - Why steps 23, 44, 45 and 50 are off while both columns agree. Those look like slips made before the string column was computed; that is a guess.
 - Anything about priority. That Jing Fang's 53rd step anticipates the 53-step division later named after Mercator and Holder is widely stated (Recalled) and is not examined here.
 
@@ -68,6 +90,7 @@ All sixty entries were parsed from the Chinese Wikisource transcription. **The t
 | `jing_fang_table.json` | The sixty entries as transcribed: name, number, what it generates and in which direction, days, pipe digits and remainder word, string figures. |
 | `verify_jing_fang_table.py` | The checks. `--check`, `--json`, `--write`. |
 | `test_verify_jing_fang_table.py` | Known answers, twelve changed tables that must fail, and the three interpreter modes. |
+| `jing_fang_table_certificate.json` | The original results and SHA-256 digests. |
 
 To repeat the run with the organisation's operator, with a clone of `aletheia` beside this repository:
 
@@ -78,4 +101,3 @@ import verify_multimodal_interposition as team
 team.exact_nearest_tet_step_z(Fraction(177147, 119103), 53)   # 30; the chain puts this pitch on step 37
 team.exact_nearest_tet_step_z(Fraction(177147, 109103), 53)   # 37
 ```
-| `jing_fang_table_certificate.json` | The results, with SHA-256 digests. |

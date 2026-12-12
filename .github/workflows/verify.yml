@@ -1,0 +1,43 @@
+name: Offline verification
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CUDA_VISIBLE_DEVICES: ""
+  WEIGHTS: "0"
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: ["-I -B", "-I -O -B", "-I -B -W error"]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.14"
+      - name: Recompute certificates and run regression tests
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          read -ra flags <<< "$MODE"
+          for study in other-houses transformed-fits polygon-wall jing-fang-table; do
+            base="excavations/$study"
+            name="${study//-/_}"
+            python3 "${flags[@]}" "$base/verify_$name.py" --check
+            python3 "${flags[@]}" "$base/verify_$name.py" --json | cmp - "$base/${name}_certificate.json"
+            python3 "${flags[@]}" "$base/test_verify_$name.py"
+          done

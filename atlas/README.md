@@ -30,15 +30,15 @@ These are the author model's own estimates of its memory. They are not evidence.
 4. Only then compare with Foundation-0 work, and say what kind of connection it is.
 5. Move it to `excavations/` with a verifier and a certificate.
 
-## The first twelve tests
+## Proposed tests and completed comparisons
 
 Chosen because each is small, exact, and lands on work Foundation-0 already has.
 
 | # | Test | Lands on |
 |---|---|---|
 | 1 | Fix al-Khalīl's eighth-century sound classes as the partition, then test whether Arabic roots avoid two consonants from one class | `bayt-al-hikma/arabic-lexicon` |
-| 2 | Compare the 59 other pitch lengths that the "27ths, cut off" rule predicts for Jing Fang with the *Hou Han shu* | this repository, case F6 |
-| 3 | Obtain Hayashi (1997) and compare his account of Āryabhaṭa's five off-by-one sines with the single-threshold account | this repository, case F2 |
+| 2 | [Jing Fang](../excavations/jing-fang-table/) completed. The prediction failed. | F6 |
+| 3 | [Hayashi’s reconstruction](../excavations/other-houses/REPORT.md#āryabhaṭas-sine-differences) reproduced 24/24 entries. | F2 |
 | 4 | Run the Nine Chapters elimination and Bareiss's side by side on problem 8.1 | `aletheia` (exact Bareiss certifier) |
 | 5 | Prove the Japanese theorem mechanically by Wu's elimination method, then in Lean | `math0`, `incentre-lattices` |
 | 6 | Check Minggatu's series for sin 2α as a power-series identity with Catalan-number coefficients | `math0/results/oeis-a281000` |

@@ -45,6 +45,26 @@ req(v.string_implied({"string": [8, 9, 15974]}) is None, "a numerator that is no
 req(v.rnd(Fraction(7, 2), "nearest") == 4 and v.rnd(Fraction(7, 2), "floor") == 3 and v.rnd(Fraction(7, 2), "ceil") == 4, "rounding")
 req(2 ** 84 // 3 ** 42 == 176777, "the 53rd step, exact, cut off")
 
+order = v.chain(ROWS)
+common = {20: 109103, 23: 129307, 30: 121089, 57: 139674, 58: 93116}
+expected = [common | {44: fenji, step: y}
+            for fenji in (106186, 106187) for step, y in ((49, 111866), (50, 149156))]
+for weights in ((1, 1), (1, 2), (2, 1)):
+    cost, paths = v.minimum_repairs(order, *weights)
+    req(len(paths) == 4, "two independent choices")
+    for path in paths:
+        edits = {i: x for i, x in enumerate(path) if x != order[i]["number"]}
+        req(edits in expected and len(path) == 60, "full path of minimum-cost readings")
+        req(all(abs(path[i+1] - x*v.ratio(order[i])) < 1 for i, x in enumerate(path[:-1])),
+            "strict local error bound")
+        req(weights[0]*len(edits) + weights[1]*sum(
+            x != v.string_implied(order[i]) for i, x in enumerate(path)) == cost, "rescore path")
+    req(len(set(paths)) == 4, "distinct optimal paths")
+req(len(v.minimum_repairs(order, 1, 0)[1]) == 24, "number column alone")
+variant = [v.string_implied(r) if i in (20, 30, 56, 59) else r["number"] for i, r in enumerate(order)]
+req([i for i in range(1, 60) if abs(variant[i] - variant[i-1]*v.ratio(order[i-1])) >= 1]
+    == [23, 44, 45, 50, 56, 57, 58], "alternative four-substitution reading")
+
 res = v.build(ROWS)
 req(res["string_column_agrees"] == 53 and len(res["string_column_disagrees_at"]) == 7, "string column")
 req((res["equal_to_exact_cut_off"], res["equal_to_exact_rounded"]) == (39, 38), "literal readings")

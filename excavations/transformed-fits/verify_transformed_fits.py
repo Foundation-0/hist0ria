@@ -524,6 +524,11 @@ def f2_aryabhata() -> dict:
     chart_table = {k: (table[k - 1] if k <= 12 else RADIUS - table[k - 1]) for k in free}
     window = threshold_window(chart, chart_table)
     req(window is not None, "f2 one threshold reproduces all 22 entries in the sine / versed-sine chart")
+    # Vary the chart and its labels together. The data do not select 45 degrees.
+    same = [b for b in range(25) if threshold_window(
+        {k: sines[k] if k <= b else radius - sines[k] for k in free},
+        {k: table[k-1] if k <= b else RADIUS - table[k-1] for k in free}) == window]
+    req(same == list(range(7, 14)), "f2 equivalent switches")
     lo, hi = window
     req(Fraction(7021, 10000) < lo < Fraction(7022, 10000) and Fraction(7205, 10000) < hi < Fraction(7206, 10000),
         "f2 threshold window")

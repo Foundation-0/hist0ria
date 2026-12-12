@@ -1010,20 +1010,50 @@ def round_half_up(q: Fraction) -> int:
     return (2 * q.numerator + q.denominator) // (2 * q.denominator)
 
 
-def w14_aryabhata() -> dict:
-    def iterate(divisor: Fraction) -> list[Fraction]:
-        s, d = [Fraction(225)], Fraction(225)
-        for _ in range(23):
-            d = d - s[-1] / divisor
-            s.append(s[-1] + d)
-        return s
+def cumulative_sines(divisor: Fraction) -> list[Fraction]:
+    s, d = [Fraction(225)], Fraction(225)
+    for _ in range(23):
+        d -= s[-1] / divisor
+        s.append(s[-1] + d)
+    return s
 
-    literal = iterate(Fraction(225))
+
+def continuous_misses():
+    """Monotonicity in D is proved in REPORT.md. Test the four closed intervals exactly."""
+    endpoints = [Fraction(q) for q in ("200", "232.4", "233", "233.1", "260")]
+    tables = [list(map(round_half_up, cumulative_sines(q))) for q in endpoints]
+    forced = [[i for i, (a, b, t) in enumerate(zip(left, right, ARYABHATA_TABLE), 1)
+               if a > t or b < t] for left, right in zip(tables, tables[1:])]
+    witness = cumulative_sines(Fraction(1166, 5))
+    misses = [i for i, (s, t) in enumerate(zip(witness, ARYABHATA_TABLE), 1) if round_half_up(s) != t]
+    return forced, misses
+
+
+def hayashi():
+    """Exact state, then round the differences, then reconcile the two anchors."""
+    from itertools import accumulate
+    s = cumulative_sines(Fraction(3438, 225) ** 2)
+    differences = [b - a for a, b in zip([0] + s, s)]
+    rounded = list(map(round_half_up, differences))
+    before = list(accumulate(rounded))
+    first = next(i for i, d in enumerate(differences) if rounded[i] > d)
+    rounded[first] -= 1
+    return before, first + 1, list(accumulate(rounded))
+
+
+def w14_aryabhata() -> dict:
+    # Preserve the original half-unit scan in the archived certificate.
+    forced, misses = continuous_misses()
+    req(min(map(len, forced)) == len(misses) == 11, "w14 continuous minimum")
+    before, adjusted, after = hayashi()
+    req((before[7], before[23], adjusted) == (1720, 3439, 6), "w14 Hayashi anchors")
+    req(after == ARYABHATA_TABLE, "w14 adjusted differences")
+    literal = cumulative_sines(Fraction(225))
     literal_dev = [round_half_up(v) - t for v, t in zip(literal, ARYABHATA_TABLE)]
     best = None
     for twice in range(400, 521):
         divisor = Fraction(twice, 2)
-        miss = sum(1 for v, t in zip(iterate(divisor), ARYABHATA_TABLE) if round_half_up(v) != t)
+        miss = sum(1 for v, t in zip(cumulative_sines(divisor), ARYABHATA_TABLE) if round_half_up(v) != t)
         if best is None or miss < best[0]:
             best = (miss, divisor)
     req(best is not None and best[0] > 0, "w14 no divisor in the scan reproduces the table")

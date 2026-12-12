@@ -105,7 +105,7 @@ def replay(radius: int, places: int, mode: str, kmax: int) -> list[dict[str, int
 
 
 def first_absorbed(radius: int, places: int, mode: str) -> int:
-    """The first polygon whose squared side is exactly a quarter of the one before, cut off."""
+    """The first polygon whose short-leg contribution rounds to zero."""
     for row in replay(radius, places, mode, 30):
         if row["increment"] == 0:
             return row["n"]
@@ -204,6 +204,11 @@ def zu_chongzhi(radius: int = ZU_RADIUS) -> dict:
     }
 
 
+def check_scale(n: int, radius: int) -> None:
+    req(Fraction(n * n, 4) < Fraction(98696, 10000) * radius / 2, "wall below the law")
+    req(Fraction(98697, 10000) * radius / 2 < n * n, "wall above the law")
+
+
 def scaling_law() -> dict:
     """Last resolved polygon against the radius: each hundredfold radius adds three or four doublings,
     and the last resolved n always lies in the octave below pi * sqrt(r / 2) doubled."""
@@ -212,11 +217,11 @@ def scaling_law() -> dict:
         radius = 10 ** exponent
         n = last_resolved(radius, 40)
         # pi * sqrt(r/2) lies in [n/2, n): equivalently n^2 / 4 <= pi^2 r / 2 < n^2, with 9.8696 < pi^2 < 9.8697
-        req(Fraction(n * n, 4) < Fraction(98697, 10000) * radius / 2, "wall below the law")
-        req(Fraction(98696, 10000) * radius / 2 < n * n, "wall above the law")
+        check_scale(n, radius)
         table[f"10^{exponent}"] = n
     two53 = last_resolved(2 ** 53, 40)
     req(two53 == 6 * 2 ** 26, "wall for a radius of 2^53 units")
+    check_scale(two53, 2 ** 53)
     table["2^53"] = two53
     return table
 

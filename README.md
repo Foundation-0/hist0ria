@@ -4,7 +4,7 @@ Excavations into historical science research.
 
 Many scholars and centres of learning left work that has not been fully read. This repository studies such sources one at a time: each is recomputed exactly, tested on its own terms, and then connected to work elsewhere in Foundation-0 where a real connection exists.
 
-**Status: two studies and an atlas, all by one author model on 3 December 2026. Nothing here has been reviewed by a person. Every computed result is labelled `N0`: known, re-verified, not claimed as new.**
+**Four historical studies and an atlas.** The studies replay the arithmetic and distinguish computed results from interpretations. Historical attribution remains open where several explanations fit. The original studies are machine-authored and make no priority claims.
 
 ## What is here
 
@@ -12,13 +12,16 @@ Many scholars and centres of learning left work that has not been fully read. Th
 |---|---|---|
 | [`excavations/other-houses`](excavations/other-houses/REPORT.md) | Fourteen exact checks on sources from Hipparchus to Emil Post, each tied to a named Foundation-0 file | Arithmetic is certified. Attributions are source-checked where the report says so. |
 | [`excavations/transformed-fits`](excavations/transformed-fits/REPORT.md) | Eight cases where a transmitted number disagrees with the computed one, each searched for the transformation that explains it | Arithmetic is certified. Five fits passed Aletheia's Law 2b gate; four cases were not submitted, with reasons. |
-| [`atlas`](atlas/README.md) | Sources not yet studied: fifteen operations that separate traditions reached independently, sixteen centres of learning, fifty scholars, seventeen record series | **Unverified.** Written from memory so that it can be checked. |
+| [Polygon wall](excavations/polygon-wall/) | Precision in Liu Hui’s and Zu Chongzhi’s polygon calculations | The limits depend on the working unit and rounding convention. |
+| [Jing Fang](excavations/jing-fang-table/) | Sixty pitches and a failed prediction from case F6 | The number and string columns agree in 53 rows. Four reconstructions tie. |
+| [Atlas](atlas/README.md) | Leads for historical studies | Entries drawn from memory require verification. |
 | [`METHOD.md`](METHOD.md) | The method, and how Aletheia's laws are applied to old texts | |
 
-## What the two studies found
+## Findings and limits
 
-- **Liu Hui, 263.** The last digits of his working figures differ from the true values. One rounding convention, out of twelve tried, regenerates all seven figures. His much-discussed 36/625 is his result rounded to hundredths and written back as a fraction.
-- **Āryabhaṭa, 499.** Five of his 24 sines are off by one. One rounding threshold reproduces all 22 entries that geometry does not fix, once the upper half of the table is read as versed sines. An account by Hayashi (1997) of the same five values was not obtained and must be compared.
+- **Liu Hui, 263.** One of twelve conventions regenerates seven working figures. Rounding to hundredths can explain 36/625. The final fraction alone leaves the grid ambiguous.
+- **Āryabhaṭa, 499.** With fixed initial values, a single divisor in [200, 260] leaves at least 11 misses when rounding cumulative sines. Hayashi’s proposal rounds differences and adjusts one of them. It reproduces 24/24 entries. Historical authorship remains unresolved.
+- **Jing Fang.** Printed commentary already proposes both changes supported by the pipe digits. At step 44 it challenges two agreeing columns. Only one of four further predictions from F6 matched both columns, so the candidate was withdrawn.
 - **Shen Kuo, 1088.** His figure for one row of a Go board is short by one dropped character. His quick method reaches 3³⁶¹ in the fewest multiplications possible.
 - **Hipparchus's first number**, 103,049, is confirmed by three independent counts. The gap of 2 in his second number has a published scribal explanation.
 - **Sand divination and Post's lattice.** The 32 figures certified for Bamana divination in `cave-expedition` are exactly one of the five families in Emil Post's 1941 test for a complete set of logical connectives.
@@ -31,21 +34,18 @@ Each line is stated with its evidence and limits in the reports.
 Python 3, standard library only.
 
 ```bash
-cd excavations/other-houses
-python3 -I -B verify_other_houses.py --check
-python3 -I -B test_verify_other_houses.py
-
-cd ../transformed-fits
-python3 -I -B verify_transformed_fits.py --check
-python3 -I -B test_verify_transformed_fits.py
-PYTHONPATH=/path/to/aletheia python3 -B run_law2b_gate.py
+for study in other-houses transformed-fits polygon-wall jing-fang-table; do
+  name="${study//-/_}"
+  python3 -I -B "excavations/$study/verify_$name.py" --check
+  python3 -I -B "excavations/$study/test_verify_$name.py"
+done
 ```
 
 Each verifier prints one `PASS` line. Each test file prints nothing on success.
 
 ## Where this went
 
-Draft pull requests opened on 3 December 2026 from the connections this study checked. None has been reviewed by a person. None is merged.
+The original studies prompted these related proposals. Follow each link for current review and merge status.
 
 | Repository | Pull request | What it adds | Still proposed, not opened |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Draft pull requests opened on 3 December 2026 from the connections this study ch
 
 Nothing was opened in `f0`, `physics0`, `bi0`, `silic0n`, `astr0` or `continuum`. This study has no checked result that belongs in them yet; its notes for `continuum` are readings and prior-art pointers, listed in the first report.
 
-The atlas lists twelve further tests in [`atlas/README.md`](atlas/README.md).
+The [atlas](atlas/README.md) tracks proposed and completed checks.
 
 ## Adding a study
 

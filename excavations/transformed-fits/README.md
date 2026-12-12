@@ -31,16 +31,16 @@ The first command recomputes all eight cases and compares the result byte for by
 | # | Source | Outcome |
 |---|---|---|
 | F1 | Liu Hui's circle computation, 263 | One rounding convention regenerates his seven working figures; his 36/625 is his result rounded to hundredths |
-| F2 | Āryabhaṭa's sine table, 499 | One threshold reproduces all 22 free entries; the rule is exact with the corrected divisor |
+| F2 | Āryabhaṭa’s sine table | A threshold fits 22 free entries. Hayashi’s adjusted differences reproduce all 24. Authorship remains unresolved. |
 | F3 | Shen Kuo's Go count, 1088 | One figure is a single dropped character; two are corrupt; the "52" has no fit the text allows |
 | F4 | Hipparchus's second number, in Plutarch | Two candidates, one published and one rejected in the literature; neither certified |
 | F5 | Plimpton 322 | Five of six differing cells are single-step slips; one is unexplained |
-| F6 | Jing Fang's 53rd pitch | One rounding convention out of 26 fits, and predicts four further figures |
+| F6 | Jing Fang’s 53rd pitch | Withdrawn after only one of four predictions agreed with both columns. See the [full table](../jing-fang-table/). |
 | F7 | A printed value in a 2016 paper | The velocity was cut at the printed place |
 | F8 | A lead from the first study | The tangent-sphere identity gives the radius ratios printed in `incentre-lattices` |
 
 ## Limits
 
-- The verifier checks arithmetic. The transmitted figures are typed in by hand; the certificate says where each came from. The figures for F5 and F6 are recalled, not read from a source.
+- The verifier checks arithmetic. The figures for F5 and the original F6 prediction were recalled. The later source comparison is in the Jing Fang study.
 - The gate checks that a record's counts satisfy its guards. It does not recompute the counts; the verifier does.
 - There is no Lean formalisation, and no mutation-testing run.

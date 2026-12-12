@@ -24,7 +24,7 @@ The first prints one `PASS POLYGON_WALL` line. The second prints nothing. Standa
 
 Liu Hui (263) computes the squared side of each inscribed polygon in whole *hu*, with the radius one *chi* = 1,000,000 *hu*, and writes "remainders discarded" after each figure (Source-checked). Each doubling adds to a quarter of the squared side the square of a short leg, and that addition shrinks about sixteenfold per step.
 
-- **Computed.** Under the remainder convention that reproduces his seven working figures, the addition is 1,122 square *hu* going into the 768-gon, 70 into the 1536-gon, 4 into the 3072-gon, and 0 into the 6144-gon. The true addition into the 6144-gon is 0.27 square *hu*. From there the squared side is exactly a quarter of the one before: the chord halves, the perimeter stops growing, and no further polygon carries new information.
+- **Computed.** The short-leg contribution falls from 1,122 square *hu* at 768 sides to 70, 4 and 0 at the next doublings under the fitted convention. At 6144 sides the true addition is about 0.27. The floor replay takes the squared side from 4,183,282 to 1,045,820. Discarding the remainder in the quarter makes the squared perimeter **decrease** by 18,874,368 square *hu*. Zero increment need not mean an exact halving of the chord.
 - **Computed.** All ten conventions in the declared family that keep at least one decimal place put the first discarded addition at the 6144-gon. So the last polygon that Liu Hui's unit resolves is the 3072-gon.
 - **Source-checked.** The last polygon his text names is the 3072-gon: "find the side of the 1536-gon, obtain the area of the 3072-gon, trim its small fractions, and the number is again as it should be".
 

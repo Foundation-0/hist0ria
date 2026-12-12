@@ -145,7 +145,26 @@ The repositories already certify al-Kāshī's computation of π from a polygon o
 | Shen Kuo, positions on a Go board (1088) | the word "ten thousand" written 52 times | 43 times fits 3³⁶¹; 52 overshoots by 35 orders of magnitude | Source-checked: old editions read 52, a modern collated text prints 43. My recollection was 43. |
 | Liu Hui, correction to the 192-gon | 36/625 | 35/625 by the one-third rule | Difference 1 |
 
-**One rule that does not regenerate its own table.** Āryabhaṭa's 24 sines (499 CE) are Source-checked. Computed: the difference rule as I read it (each difference is the previous one less the current sine divided by 225) matches only the first 7 entries and is off by 63 at the last. No single divisor between 200 and 260 does better than 14 mismatches. My reading of the verse is Recalled, so this is an open question about the rule, not a finding about Āryabhaṭa. *Update: taken up in [transformed-fits](../transformed-fits/REPORT.md), case F2, with the verse and its commentary tradition source-checked.*
+### Āryabhaṭa’s sine differences
+
+**Computed.** Start at s₀ = 0, s₁ = 225. For a fixed divisor D set sₙ₊₁ = (2 − 1/D)sₙ − sₙ₋₁. Carry exact fractions, then round each cumulative value to the nearest integer with ties up. At D = 225 only seven entries match. The original certificate’s `best_single_divisor_in_200_to_260` covers the 121 **half-integers** only. Its 14 misses were incorrectly generalized to the continuum. The minimum over **all real D in [200, 260] is 11**. D = 1166/5 misses precisely entries 5 through 15.
+
+To prove optimality put t = 1/D. Expanding the generating function 225z / ((1 − z)² + tz) gives sₙ = 225 Σⱼ (−t)ʲ binom(n+j,2j+1) for 0 ≤ j < n. For 2 ≤ n ≤ 24 the derivative starts negative and alternates. Consecutive magnitudes for j ≥ 1 have ratio
+
+`((j+1)/j) t (n²−(j+1)²) / ((2j+3)(2j+2)) ≤ 2·572/(200·5·4) = 0.286.`
+
+Thus sₙ increases with D. On each closed interval the left endpoint forces a miss if already high after rounding, the right if still low. The verifier checks these endpoint inequalities with fractions.
+
+| D | High indices | Low indices | Forced misses |
+|---|---|---|---:|
+| 200 to 232.4 | — | 14–24 | 11 |
+| 232.4 to 233 | 5–10 | 18, 21–24 | 11 |
+| 233 to 233.1 | 5–13 | 22–24 | 12 |
+| 233.1 to 260 | 5–15 | — | 11 |
+
+**A different rounding stage.** The *Āryabhaṭīya* gives differences in I.12 and a rule in II.12. [Takao Hayashi, *Historia Mathematica* 24 (1997), §5 and Table 1, pp. 401–403](https://doi.org/10.1006/hmat.1997.2160) proposes a reconstruction. See the [article text](https://www.academia.edu/84604088/%C4%80ryabhaas_Rule_and_Table_for_Sine_Differences). With K₁ = J₁ = 225, compute Kᵢ₊₁ = Kᵢ − (225/3438)² Jᵢ and Jᵢ₊₁ = Jᵢ + Kᵢ₊₁ exactly. Separately sum the rounded K values. Entries 8 and 24 are 1720 and 3439, one high each. Lower the first difference rounded upward, K₆, by one. The resulting cumulative values reproduce **24/24** entries. This checks the integer output, allowing for differences in intermediate printed decimals.
+
+**Historical authorship is unresolved.** Hayashi points out that lowering K₈ instead would also satisfy both anchors. The full table distinguishes these choices. The [threshold fit in F2](../transformed-fits/REPORT.md) describes the output without identifying how the table was made.
 
 ### Thread 5. One connective, and the 32 words of a sand divination
 

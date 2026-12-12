@@ -43,7 +43,7 @@ The first command recomputes all fourteen checks and compares the result byte fo
 | 11 | al-Khalīl ibn Aḥmad | The count of possible Arabic words of 2 to 5 letters |
 | 12 | Sharaf al-Dīn al-Ṭūsī | The maximum of x²(a − x) |
 | 13 | Plato | The two middle segments of the Divided Line are equal |
-| 14 | Āryabhaṭa | The difference rule, as read here, does not regenerate his sine table |
+| 14 | Āryabhaṭa | Rounding cumulative sines leaves at least 11 misses on [200, 260]. Hayashi’s adjusted differences reproduce 24/24. |
 
 ## Limits
 

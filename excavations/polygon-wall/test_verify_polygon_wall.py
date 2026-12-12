@@ -22,6 +22,12 @@ def req(cond: bool, label: str) -> None:
         raise SystemExit(f"FAIL {label}")
 
 
+previous, current = v.replay(10**6, 1, "floor", 10)[-2:]
+req(current["increment"] == 0 and current["n"] == 6144, "first absorbed increment")
+req(current["n"]**2 * current["squared_side"] - previous["n"]**2 * previous["squared_side"]
+    == -18874368, "a discarded remainder shortens the perimeter")
+
+
 def refused(fn, label: str) -> None:
     try:
         fn()

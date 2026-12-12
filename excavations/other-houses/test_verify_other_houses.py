@@ -70,6 +70,15 @@ def with_patch(name: str, value, fn):
 
 
 def known_answers() -> None:
+    forced, misses = mod.continuous_misses()
+    check(forced == [list(range(14, 25)), list(range(5, 11)) + [18, 21, 22, 23, 24],
+                     list(range(5, 14)) + [22, 23, 24], list(range(5, 16))], "continuous cover")
+    check(misses == list(range(5, 16)), "D = 1166/5")
+    before, position, after = mod.hayashi()
+    check(position == 6 and after == mod.ARYABHATA_TABLE, "all 24 Hayashi values")
+    check(before == [t + (k >= 6) for k, t in enumerate(after, 1)], "unadjusted differences")
+    alternate = [s - (k >= 8) for k, s in enumerate(before, 1)]
+    check(alternate[7:] == after[7:] and alternate != after, "anchors alone allow K8")
     check(mod.little_schroeder_recurrence(6)[1:6] == [1, 1, 3, 11, 45], "schroeder small values")
     check(mod.bracketings_by_tree_count(5)[1:6] == [1, 1, 3, 11, 45], "tree count small values")
     check([mod.kirkman_cayley(5, k) for k in range(3)] == [1, 5, 5], "pentagon dissections")

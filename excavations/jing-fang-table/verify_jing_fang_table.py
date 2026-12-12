@@ -106,6 +106,33 @@ def ratio(row: dict) -> Fraction:
     return Fraction(4, 3) if row["direction"] == "up" else Fraction(2, 3)
 
 
+def minimum_repairs(order: list[dict], number_weight=1, string_weight=1):
+    """Minimize column mismatches along the generation chain. Retain every tied predecessor."""
+    costs = {BASE: 0}
+    layers = []
+    for prev, row in zip(order, order[1:]):
+        a = {"up": 4, "down": 2}[prev["direction"]]
+        n, s = row["number"], string_implied(row)
+        req(s is not None, "nonintegral string value in reconstruction")
+        parents, best = {}, {}
+        for x, cost in costs.items():
+            # Exactly the integers y for which |3y - ax| < 3.
+            for y in {a*x // 3, (a*x + 2) // 3}:
+                total = cost + number_weight * (y != n) + string_weight * (y != s)
+                if y not in best or total < best[y]:
+                    best[y], parents[y] = total, []
+                if total == best[y]:
+                    parents[y].append(x)
+        layers.append(parents)
+        costs = best
+
+    optimum = min(costs.values())
+    paths = [(y,) for y, cost in costs.items() if cost == optimum]
+    for parents in reversed(layers):
+        paths = [(x,) + path for path in paths for x in parents[path[0]]]
+    return optimum, sorted(paths)
+
+
 def exact_values(order: list[dict]) -> list[Fraction]:
     out = [Fraction(BASE)]
     for row in order[:-1]:
@@ -201,6 +228,11 @@ def build(rows: list[dict]) -> dict:
     req([v["pipe_supports"] for v in votes].count("string") == 2, "two entries settled for the string column")
     off_repaired = off_steps(repaired)
     req((len(off_as_read), len(off_repaired)) == (11, 7), f"steps off by a unit or more: {len(off_as_read)}, {len(off_repaired)}")
+
+    req(off_repaired == [23, 44, 45, 50, 57, 58, 59], "incoming edges after two substitutions")
+    req(numbers[44] == implied[44] == 106188, "the two columns agree at Fenji")
+    cost, paths = minimum_repairs(order)
+    req(cost == 13 and len(paths) == 4, "four minimum-cost reconstructions")
 
     # 7. The remainder words, on the rows whose two number columns agree.
     spans: dict[str, list[Fraction]] = {m: [] for m in MARKS}

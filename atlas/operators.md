@@ -68,14 +68,14 @@ Find when several independent cycles line up, or how nearly they do.
 
 Two ratios that cannot be equal are made to stand in for each other, and the leftover is measured.
 
-- **Jing Fang, China, 1st century BCE.** Carried the cycle of fifths to 60 pitches on the base 177,147 = 3¹¹ and found that 53 fifths nearly return to the start. Computed: the exact length after 53 steps is 2⁸⁴/3⁴², which is 176,777 and a fraction; the figure I recall for his text is 176,776; keeping lengths in 27ths and cutting off at each step gives 176,776 ([transformed-fits](../excavations/transformed-fits/REPORT.md)). (M for the transmitted figure)
+- **Jing Fang.** The [sixty pitches](../excavations/jing-fang-table/) confirm 176,776 at step 53. The proposed rounding convention failed on three of four further predictions.
 - **He Chengtian (5th century), Qian Lezhi (360 pitches), Zhu Zaiyu (1584, exact twelfth root of two).** Zhu computed: other-houses.
 - **Ṣafī al-Dīn al-Urmawī, Baghdad, 13th century.** A 17-step scale built from a chain of fifths. (H)
 - **Nicholas Mercator and William Holder, 17th century.** The 53-step division again. (H)
 - **Levi ben Gerson, Provence, 1343.** At the request of the composer Philippe de Vitry he proved that the only pairs of consecutive numbers built from 2s and 3s alone are (1, 2), (2, 3), (3, 4) and (8, 9). A theorem about commas, proved for a musician. (H)
 
 - **Touches:** the periodic table already holds 3⁵³ > 2⁸⁴ in Class A.
-- **First test:** Levi's theorem by exhaustive check to a large bound, next to the comma inequalities already certified. Then the 59 other lengths the candidate rounding predicts for Jing Fang, against the *Hou Han shu*.
+- **First test.** Check Levi’s theorem up to a large bound alongside the comma inequalities.
 
 ## 6. Count by structure, not by listing
 

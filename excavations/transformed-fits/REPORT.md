@@ -54,7 +54,7 @@ He writes "the remaining fraction is discarded" nine times. He then gives the si
 
 A and B need no free choice. They do not exclude each other.
 
-In the gate record, A counts no free choice and one constraint. The rounding unit is the one his stated result is written in, and his added term and his stated area are tied by his own sum, so they count once. The 30 other fractions are the control.
+The gate record for A conditions on hundredths. The reduced result 314 + 4/25 also permits rounding to twenty-fifths. On that grid eight of the same 31 fractions work, including 1/3. The grid needs independent justification.
 
 ## F2. Āryabhaṭa's sine table and his rule
 
@@ -69,7 +69,7 @@ In the gate record, A counts no free choice and one constraint. The rounding uni
 
 **Computed: the rule.** Read literally, with divisor 225, the rule regenerates at most 7 of the 24 entries under every rounding tried. With the divisor 1 / (2(1 − cos 3.75°)), which lies between 233;31 and 233;32, it is an exact identity: the second difference of the sines is the sine times a constant. Along the recurrence the quantity s(n)² − s(n+1)·s(n−1) stays fixed, which is to say the rule is a rotation.
 
-**Prior work (source-checked).** Nīlakaṇṭha's *Tantrasaṅgraha* gives the divisor as 233½ and its commentator as 233;32 (Gupta 1972). Hayashi (1997) reads the rule after Nīlakaṇṭha and is cited by Yano as explaining the five values by "successive approximation". **I could not obtain Hayashi's paper.** If his reading regenerates all 24 entries, it is the better account and the threshold rule above is a description of its output. That comparison is the first thing to do next.
+**Prior work.** Nīlakaṇṭha’s *Tantrasaṅgraha* gives 233½ and its commentator 233;32 (Gupta 1972). The [exact replay of Hayashi (1997)](../other-houses/REPORT.md#āryabhaṭas-sine-differences) rounds differences and lowers K₆ by one. All 24 entries agree. Historical authorship remains unresolved. The threshold is descriptive. Switching after any index from 7 through 13 yields the same window, so the data do not identify 45°.
 
 **Open.** No rounding convention I know of has a threshold near 0.71. The window excludes one half, two thirds, 0.7 and three quarters, and contains 43/60.
 
@@ -136,7 +136,7 @@ The first study left open whether the tangent-sphere identity for n+1 equal sphe
 ## Limits
 
 - The seven transformation families of Law 2b were written for operators. Filing a rounding convention under "order and domain" or a change of notation under "chart" is my reading of them.
-- F5 and F6 rest on recalled figures.
+- F5 and the initial F6 calculation used recalled figures. The full table later falsified F6.
 - The Āryabhaṭa rule record certifies a statement about a formula: with the corrected divisor the rule is an identity. Its 138 "constraints" are test instances of that identity, not transmitted figures, and any number of instances would pass.
 - No Lean formalisation. No mutation-testing run.
 
@@ -165,5 +165,5 @@ Read by fact-checking agents on 3 December 2026.
 - Āryabhaṭīya, Sanskrit: https://sa.wikisource.org/wiki/ARYABHATIYA_OF_ARYABHATA ; Clark's translation (1930): https://archive.org/details/The_Aryabhatiya_of_Aryabhata_Clark_1930
 - Gupta, Indian J. Hist. Sci. 7 (1972): https://web.archive.org/web/20200825161426/https://insa.nic.in/writereaddata/UpLoadedFiles/IJHS/Vol07_2_1_RCGupta.pdf
 - Yano, Hist. Sci. South Asia 7 (2019): https://journals.library.ualberta.ca/hssa/index.php/hssa/article/download/43/93/
-- Review of Hayashi (1997), the paper itself not obtained: https://zbmath.org/1121604
+- [Hayashi (1997), §5, pp. 401–403](https://doi.org/10.1006/hmat.1997.2160)
 - Ossendrijver, Science 351 (2016): https://userpage.fu-berlin.de/ossendrijver/ossendrijver-2016-science-all.pdf
