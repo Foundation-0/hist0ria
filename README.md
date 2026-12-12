@@ -16,6 +16,7 @@ Many scholars and centres of learning left work that has not been fully read. Th
 | [Jing Fang](excavations/jing-fang-table/) | Sixty pitches and a failed prediction from case F6 | The number and string columns agree in 53 rows. Four reconstructions tie. |
 | [Atlas](atlas/README.md) | Leads for historical studies | Entries drawn from memory require verification. |
 | [CPU benchmarks](benchmarks_wave2/) | Implicit equations, spherical grids and predictive coding | Exact structural checks accompany measured errors and timings on synthetic inputs. |
+| [CPU benchmarks for ML](benchmarks_wave3/) | Zolotarev polar factors and whitening, Gauss log sums, continued fractions for activations | [Measured crossovers](benchmarks_wave3/RESULTS.md) on a single CPU with synthetic gradients, spiked sample covariances and scalar inputs. |
 | [`METHOD.md`](METHOD.md) | The method, and how Aletheia's laws are applied to old texts | |
 
 ## Findings and limits
@@ -32,7 +33,9 @@ Each line is stated with its evidence and limits in the reports.
 
 ## Run the checks
 
-Python 3, standard library only.
+The four excavations need only Python 3 and its standard library. The
+[first CPU suite](benchmarks_wave2/) also needs a C11 compiler. The
+[ML suite](benchmarks_wave3/) adds NumPy and BLAS/LAPACK.
 
 ```bash
 for study in other-houses transformed-fits polygon-wall jing-fang-table; do
