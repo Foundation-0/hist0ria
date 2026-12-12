@@ -19,6 +19,11 @@ experiment 3 have separate verdicts. The historical sources support
 the starting mechanisms. The projective control, byte lanes, extension
 to the atan kernel and adaptive sampling rule are modern choices.
 
+The [exact operators study](../excavations/exact-operators/REPORT.md)
+adds three [C11 experiments](exact-operators/) with independent rational
+checks. Its runner uses GMP and LAPACK. The commands below run the
+original comparisons.
+
 ## Reproduce the comparisons
 
 Run from the repository root on Linux with Python 3.14 and a C11 compiler

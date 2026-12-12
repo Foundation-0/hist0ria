@@ -34,7 +34,7 @@ jobs:
         run: |
           set -euo pipefail
           read -ra flags <<< "$MODE"
-          for study in other-houses transformed-fits polygon-wall jing-fang-table; do
+          for study in other-houses transformed-fits polygon-wall jing-fang-table exact-operators; do
             base="excavations/$study"
             name="${study//-/_}"
             python3 "${flags[@]}" "$base/verify_$name.py" --check
@@ -50,3 +50,20 @@ jobs:
           read -ra flags <<< "$MODE"
           python3 "${flags[@]}" -m unittest discover -s benchmarks
           timeout 60s python3 "${flags[@]}" benchmarks/run.py
+      - name: Check native build dependencies
+        run: |
+          packages=(libgmp-dev liblapack-dev libblas-dev)
+          if ! dpkg -s "${packages[@]}" >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install --no-install-recommends -y "${packages[@]}"
+          fi
+      - name: Verify native operators against rational oracles
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          read -ra flags <<< "$MODE"
+          python3 "${flags[@]}" benchmarks/exact-operators/run.py
+      - name: Run address and undefined behaviour sanitizers
+        if: matrix.mode == '-I -B -W error'
+        run: python3 -I -B -W error benchmarks/exact-operators/run.py --sanitize
