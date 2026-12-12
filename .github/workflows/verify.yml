@@ -31,7 +31,8 @@ jobs:
         with:
           python-version: "3.14"
       - name: Install CPU matrix dependencies
-        run: python3 -m pip install --only-binary=:all: -r benchmarks_wave3/requirements.txt
+        run: |
+          python3 -m pip install --only-binary=:all: -r benchmarks_wave3/requirements.txt
       - name: Recompute certificates and run regression tests
         env:
           MODE: ${{ matrix.mode }}
