@@ -15,6 +15,7 @@ Many scholars and centres of learning left work that has not been fully read. Th
 | [Polygon wall](excavations/polygon-wall/) | Precision in Liu Hui’s and Zu Chongzhi’s polygon calculations | The limits depend on the working unit and rounding convention. |
 | [Jing Fang](excavations/jing-fang-table/) | Sixty pitches and a failed prediction from case F6 | The number and string columns agree in 53 rows. Four reconstructions tie. |
 | [Atlas](atlas/README.md) | Leads for historical studies | Entries drawn from memory require verification. |
+| [CPU benchmarks](benchmarks_wave2/) | Implicit equations, spherical grids and predictive coding | Exact structural checks accompany measured errors and timings on synthetic inputs. |
 | [`METHOD.md`](METHOD.md) | The method, and how Aletheia's laws are applied to old texts | |
 
 ## Findings and limits

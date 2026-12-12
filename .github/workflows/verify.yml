@@ -41,3 +41,4 @@ jobs:
             python3 "${flags[@]}" "$base/verify_$name.py" --json | cmp - "$base/${name}_certificate.json"
             python3 "${flags[@]}" "$base/test_verify_$name.py"
           done
+          python3 "${flags[@]}" -m unittest discover -s benchmarks_wave2
