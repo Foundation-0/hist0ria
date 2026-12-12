@@ -6,6 +6,13 @@ Many scholars and centres of learning left work that has not been fully read. Th
 
 **Four historical studies and an atlas.** The studies replay the arithmetic and distinguish computed results from interpretations. Historical attribution remains open where several explanations fit. The original studies are machine-authored and make no priority claims.
 
+## CPU benchmarks
+
+[Three executable comparisons](benchmarks/) test projective charts,
+byte-residue matrix products, a Kerala series correction and adaptive
+sampling near a rainbow. The table reports the gains, the exact
+obstructions and the cases where a direct modern calculation wins.
+
 ## What is here
 
 | Path | What it is | How far to trust it |

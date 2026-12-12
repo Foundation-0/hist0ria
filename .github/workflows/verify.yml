@@ -41,3 +41,12 @@ jobs:
             python3 "${flags[@]}" "$base/verify_$name.py" --json | cmp - "$base/${name}_certificate.json"
             python3 "${flags[@]}" "$base/test_verify_$name.py"
           done
+      - name: Test and run the CPU benchmarks
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          ulimit -v 1400000
+          read -ra flags <<< "$MODE"
+          python3 "${flags[@]}" -m unittest discover -s benchmarks
+          timeout 60s python3 "${flags[@]}" benchmarks/run.py
