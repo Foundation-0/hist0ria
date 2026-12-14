@@ -518,6 +518,15 @@ static int eval_haytham_exact(int64_t ax_v, int64_t bx_v, int64_t by_v, int sa, 
     i1024 R = i1024_add(&b3, &r1);
     R = i1024_add(&R, &r2);
 
+    /* Exhaustive Rees (1922) classification of all six real quartic multiplicity
+     * types at Delta == 0 (a != 0):
+     *   (1) double real + 2 simple real  -> P < 0, D < 0, Delta0 != 0 -> 3
+     *   (2) double real + 2 complex      -> D > 0 or (P > 0 and (D != 0 or R != 0)) -> 1
+     *   (3) triple real + 1 simple real  -> Delta0 == 0 and D != 0    -> 2
+     *   (4) two double real roots        -> D == 0 and P < 0          -> 2
+     *   (5) double complex conjugate     -> D == 0, P > 0, R == 0     -> 0
+     *   (6) quadruple real root          -> D == 0, P == 0, Delta0==0 -> 1
+     * The final die() is a defensive unreachable invariant trap. */
     if (P.sign < 0 && D.sign < 0 && Delta0.sign != 0) return 3;
     if (D.sign > 0 || (P.sign > 0 && (D.sign != 0 || R.sign != 0))) return 1;
     if (Delta0.sign == 0 && D.sign != 0) return 2;

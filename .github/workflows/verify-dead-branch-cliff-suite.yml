@@ -18,7 +18,6 @@ permissions:
 
 env:
   CUDA_VISIBLE_DEVICES: ""
-  WEIGHTS: "0"
   PYTHONDONTWRITEBYTECODE: "1"
 
 jobs:

@@ -766,9 +766,8 @@ def run_exact_stream_python(data: dict[str, Any]) -> tuple[str, dict[str, Any]]:
 def score_binary64_stream(b64_stream: str, exact_state: dict[str, Any]) -> dict[str, Any]:
     """Score C11 binary64_engine output stream using 100% exact rational arithmetic."""
     lines = [ln.strip() for ln in b64_stream.splitlines() if ln.strip()]
-    expected_total = 2 + 2 * (1000 + 250) * 2
-    # Actually 4 families * (1000 + 250) = 5000 instance lines + 2 header lines = 5002
-    require(len(lines) == 5002, "B64_LINES", f"expected 5002 lines, got {len(lines)}")
+    expected_total = 2 + 4 * (1000 + 250)
+    require(len(lines) == expected_total, "B64_LINES", f"expected {expected_total} lines, got {len(lines)}")
     require(lines[0] == "CERT_KASHI_SIN1 OK", "B64_HDR0", f"bad hdr0 {lines[0]}")
     require(lines[1] == "CERT_BIRUNI_NONAGON OK", "B64_HDR1", f"bad hdr1 {lines[1]}")
 
