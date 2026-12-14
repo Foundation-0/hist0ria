@@ -1,0 +1,255 @@
+{
+  "payload": {
+    "benchmarks": {
+      "biruni": {
+        "cliff_n": 1000,
+        "ctrl_n": 250,
+        "ctrl_naive_rel_gt_1e6": 0,
+        "ctrl_rationalized_rel_gt_1e12": 0,
+        "exact_fails": 0,
+        "naive_rel_gt_1e6": 732,
+        "naive_total_zero_collapses": 70,
+        "rationalized_rel_gt_1e12": 0
+      },
+      "haytham": {
+        "cliff_n": 1000,
+        "companion_qr_flips": 436,
+        "ctrl_companion_qr_flips": 0,
+        "ctrl_float_disc_flips": 0,
+        "ctrl_n": 250,
+        "exact_flips": 0,
+        "float_disc_flips": 374
+      },
+      "kashi": {
+        "b64_iter_fails": 553,
+        "cliff_n": 1000,
+        "ctrl_b64_iter_fails": 0,
+        "ctrl_b64_trig_fails": 0,
+        "ctrl_n": 250,
+        "exact_fails": 0,
+        "libm_trig_gate_passed": true,
+        "libm_trig_min_cliff_fails_gate": 500
+      },
+      "tusi": {
+        "cardano_flips": 427,
+        "cardano_nondeg_flips": 398,
+        "cliff_n": 1000,
+        "cliff_nondeg_n": 900,
+        "companion_qr_flips": 486,
+        "companion_qr_nondeg_flips": 386,
+        "ctrl_cardano_flips": 0,
+        "ctrl_companion_qr_flips": 0,
+        "ctrl_expanded_flips": 0,
+        "ctrl_n": 250,
+        "exact_flips": 0,
+        "expanded_flips": 375,
+        "expanded_nondeg_flips": 350
+      }
+    },
+    "canonical_certifications": {
+      "biruni_nonagon": {
+        "brackets": [
+          [
+            -2,
+            -1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "certified_decimal_21": "0.347296355333860697703",
+        "certified_unit_base60_12": [
+          20,
+          50,
+          16,
+          0,
+          45,
+          54,
+          27,
+          23,
+          46,
+          37,
+          4,
+          5
+        ],
+        "cubic": "x^3 - 3*x + 1 = 0",
+        "sturm_real_roots": 3,
+        "tusi_specialization": {
+          "b": 3,
+          "d": 1,
+          "discriminant": 81
+        },
+        "x1_hi_m": "163293531475952307480221709",
+        "x1_lo_m": "163293531475952307480221319"
+      },
+      "kashi_sin_1deg": {
+        "certified_decimal_21": "0.017452406437283512819",
+        "certified_radius60_base60_11": [
+          1,
+          [
+            2,
+            49,
+            43,
+            11,
+            14,
+            44,
+            16,
+            26,
+            18,
+            28,
+            49
+          ]
+        ],
+        "certified_unit_base60_12": [
+          1,
+          2,
+          49,
+          43,
+          11,
+          14,
+          44,
+          16,
+          26,
+          18,
+          28,
+          49
+        ],
+        "grid": "60^15",
+        "historical_1427_diff_in_60_neg15": [
+          1151137610,
+          1151137612
+        ],
+        "historical_1427_unit_base60_10": [
+          1,
+          2,
+          49,
+          43,
+          11,
+          14,
+          44,
+          16,
+          26,
+          17
+        ],
+        "width_m": 2,
+        "x_hi_m": "8205859451528231586337612",
+        "x_lo_m": "8205859451528231586337610"
+      }
+    },
+    "counts": {
+      "canonical_60_neg12_certifications": 2,
+      "controls_total": 1000,
+      "families": 4,
+      "near_cliff_total": 4000
+    },
+    "exact_stream_sha256": "a6c0cd8455a8e8e3be5f32c42117cb69b7d1f90540fbb071f10c37ab690966d3",
+    "inputs_sha256": "9e2c6dbfa821a3fd9be42483250f26307bee014624994c83b3e895ebef9c7f4c",
+    "lean_static": {
+      "allowed_axioms": [
+        "propext"
+      ],
+      "lean_file_count": 7,
+      "packages_empty": true,
+      "public_theorem_count": 29,
+      "toolchain": "leanprover/lean4:v4.36.0"
+    },
+    "preregistration_sha256": "43c0fc10713db7daf502e7123f9c17f54205b59a189a8ff2e41713779a8aed1e",
+    "schema_version": "dead-branch-cliff-suite/v1",
+    "statistics": {
+      "exact_fisher_holm_7": {
+        "biruni_naive_half_angle": {
+          "holm_multiplier": 7,
+          "holm_p_sci": "1.942e-317",
+          "raw_p_sci": "2.774e-318",
+          "reject_alpha_1e30": true
+        },
+        "haytham_companion_qr": {
+          "holm_multiplier": 4,
+          "holm_p_sci": "9.526e-158",
+          "raw_p_sci": "2.382e-158",
+          "reject_alpha_1e30": true
+        },
+        "haytham_float_disc": {
+          "holm_multiplier": 1,
+          "holm_p_sci": "8.400e-132",
+          "raw_p_sci": "8.400e-132",
+          "reject_alpha_1e30": true
+        },
+        "kashi_b64_iter": {
+          "holm_multiplier": 6,
+          "holm_p_sci": "4.308e-213",
+          "raw_p_sci": "7.180e-214",
+          "reject_alpha_1e30": true
+        },
+        "tusi_cardano": {
+          "holm_multiplier": 3,
+          "holm_p_sci": "6.586e-154",
+          "raw_p_sci": "2.196e-154",
+          "reject_alpha_1e30": true
+        },
+        "tusi_companion_qr": {
+          "holm_multiplier": 5,
+          "holm_p_sci": "1.994e-180",
+          "raw_p_sci": "3.987e-181",
+          "reject_alpha_1e30": true
+        },
+        "tusi_expanded": {
+          "holm_multiplier": 2,
+          "holm_p_sci": "6.468e-132",
+          "raw_p_sci": "3.234e-132",
+          "reject_alpha_1e30": true
+        }
+      },
+      "exact_mcnemar_holm_7": {
+        "biruni_naive_half_angle": {
+          "holm_multiplier": 7,
+          "holm_p_sci": "3.099e-220",
+          "raw_p_sci": "4.427e-221",
+          "reject_alpha_1e30": true
+        },
+        "haytham_companion_qr": {
+          "holm_multiplier": 4,
+          "holm_p_sci": "2.255e-131",
+          "raw_p_sci": "5.636e-132",
+          "reject_alpha_1e30": true
+        },
+        "haytham_float_disc": {
+          "holm_multiplier": 1,
+          "holm_p_sci": "2.599e-113",
+          "raw_p_sci": "2.599e-113",
+          "reject_alpha_1e30": true
+        },
+        "kashi_b64_iter": {
+          "holm_multiplier": 6,
+          "holm_p_sci": "2.035e-166",
+          "raw_p_sci": "3.392e-167",
+          "reject_alpha_1e30": true
+        },
+        "tusi_cardano": {
+          "holm_multiplier": 3,
+          "holm_p_sci": "8.656e-129",
+          "raw_p_sci": "2.886e-129",
+          "reject_alpha_1e30": true
+        },
+        "tusi_companion_qr": {
+          "holm_multiplier": 5,
+          "holm_p_sci": "2.503e-146",
+          "raw_p_sci": "5.006e-147",
+          "reject_alpha_1e30": true
+        },
+        "tusi_expanded": {
+          "holm_multiplier": 2,
+          "holm_p_sci": "2.599e-113",
+          "raw_p_sci": "1.300e-113",
+          "reject_alpha_1e30": true
+        }
+      }
+    }
+  },
+  "payload_sha256": "db7aeae3a6bb355ea7dd4cfd3b264e03deffd8505af8c0157a7659ad25599c21"
+}
