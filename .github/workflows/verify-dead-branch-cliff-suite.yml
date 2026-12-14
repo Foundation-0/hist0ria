@@ -1,0 +1,108 @@
+name: verify-dead-branch-cliff-suite
+
+on:
+  pull_request:
+    paths:
+      - "benchmarks/dead-branch-cliff-suite/**"
+      - ".github/workflows/verify-dead-branch-cliff-suite.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "benchmarks/dead-branch-cliff-suite/**"
+      - ".github/workflows/verify-dead-branch-cliff-suite.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CUDA_VISIBLE_DEVICES: ""
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  verify-dead-branch-cliff-suite:
+    name: 5-Way Python+C11 Exact Parity, ASan/UBSan, 22 Mutations & Pure-Init Lean 4.36.0
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.14"
+
+      - name: Cache Lean 4.36.0 toolchain
+        id: cache-lean4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.tool_cache }}/lean-4.36.0
+          key: lean4-v4.36.0-${{ runner.os }}-${{ runner.arch }}-2b7ab1ed
+
+      - name: Install Lean 4.36.0 from SHA-256-verified official release
+        if: steps.cache-lean4.outputs.cache-hit != 'true'
+        env:
+          LEAN_TARBALL_URL: "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst"
+          LEAN_TARBALL_SHA256: "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb"
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+          TMP_ARCHIVE: ${{ runner.temp }}/lean-4.36.0-linux.tar.zst
+        run: |
+          set -euo pipefail
+          [ "$(uname -m)" = "x86_64" ]
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-delay 5 \
+            -o "$TMP_ARCHIVE" "$LEAN_TARBALL_URL"
+          printf '%s  %s\n' "$LEAN_TARBALL_SHA256" "$TMP_ARCHIVE" | sha256sum -c -
+          mkdir -p "$LEAN_DIR"
+          tar --zstd -xf "$TMP_ARCHIVE" --strip-components=1 -C "$LEAN_DIR"
+          rm -f "$TMP_ARCHIVE"
+
+      - name: Add Lean 4.36.0 to PATH and verify toolchain
+        env:
+          LEAN_DIR: ${{ runner.tool_cache }}/lean-4.36.0
+        run: |
+          set -euo pipefail
+          echo "$LEAN_DIR/bin" >> "$GITHUB_PATH"
+          "$LEAN_DIR/bin/lean" --version | grep -Fq "version 4.36.0,"
+          gcc --version | head -n 1
+
+      - name: Run 22 strict mutation tests across 3 Python isolation modes
+        working-directory: benchmarks/dead-branch-cliff-suite
+        run: |
+          set -euo pipefail
+          for flags in "-I -B" "-I -O -B" "-I -B -W error"; do
+            python3 $flags test_suite.py -v
+          done
+          (ulimit -v 1400000; python3 -I -B test_suite.py -v)
+
+      - name: Run 5-way Python+C11 exact parity, ASan/UBSan, certificate check, and live Lean 4.36.0 audit
+        working-directory: benchmarks/dead-branch-cliff-suite
+        run: |
+          set -euo pipefail
+          python3 -I -B -W error run_benchmark.py --check --sanitize --five-way --live-lean --report-live
+
+      - name: Verify SHA256SUMS and repository hygiene
+        working-directory: benchmarks/dead-branch-cliff-suite
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          test -z "$(find . -type d \( -name .lake -o -name __pycache__ \))"
+          python3 -I -B - <<'PY'
+          import ast, pathlib, sys
+          root = pathlib.Path(".")
+          for p in sorted(root.rglob("*")):
+              if p.is_file():
+                  raw = p.read_bytes()
+                  if b"\r" in raw:
+                      sys.exit(f"CRLF found in {p}")
+                  txt = raw.decode("utf-8")
+                  if (chr(47) + "home" + chr(47)) in txt or (chr(47) + "Users" + chr(47)) in txt:
+                      sys.exit(f"Host path found in {p}")
+                  if p.suffix == ".py":
+                      tree = ast.parse(txt, filename=str(p))
+                      for node in ast.walk(tree):
+                          if isinstance(node, ast.Assert):
+                              sys.exit(f"Bare assert found in {p}:{node.lineno}")
+          print("HYGIENE_OK")
+          PY

@@ -1,0 +1,9 @@
+name = "DeadBranchCerts"
+version = "0.1.0"
+defaultTargets = ["DeadBranchCerts", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "DeadBranchCerts"
+
+[[lean_lib]]
+name = "VerifyAxioms"

@@ -1,0 +1,114 @@
+{
+  "schema_version": "dead-branch-cliff-suite/v1",
+  "title": "Exact-operator cliff benchmark for four classical medieval algebraic and sexagesimal algorithms",
+  "design": {
+    "deterministic_generators": true,
+    "random_seed": null,
+    "zero_shared_code_exact_oracles": [
+      "exact_oracle.py (Python stdlib int, fractions.Fraction, math.isqrt; zero floats)",
+      "exact_engine.c (C11 stack-only 1024-bit signed integer; zero -lm, zero GMP/LAPACK, zero floats)"
+    ],
+    "binary64_baseline_engine": "binary64_engine.c (C11 -O2 -ffp-contract=off -lm; balanced Francis double-shift QR + IEEE-754 baselines)",
+    "counts": {
+      "near_cliff_per_family": 1000,
+      "near_cliff_total": 4000,
+      "well_conditioned_controls_per_family": 250,
+      "well_conditioned_controls_total": 1000,
+      "canonical_60_neg12_certifications": 2
+    }
+  },
+  "families": [
+    {
+      "id": "tusi_cubic_discriminant",
+      "author": "Sharaf al-Din al-Tusi",
+      "treatise": "al-Mu'adalat (Treatise on Equations, c. 1200)",
+      "exact_operator": "Sign of Delta = 4*b^3 - 27*d^2 partitioning positive real roots of x^3 + d = b*x (b, d > 0)",
+      "near_cliff_regime": "100 exact fold cases (b = 3*k^2, d = 2*k^3) + 450 tight Delta > 0 + 450 tight Delta < 0 with b % 3 != 0, |Delta|*2^51 < 4*b^3, and 0 < b, d < 2^53 (exact binary64 integers)",
+      "control_regime": "125 Delta/(4*b^3) = +3/4 and 125 Delta/(4*b^3) = -5/4",
+      "primary_baselines": [
+        "binary64 Cardano (b/3)^3 - (d/2)^2",
+        "binary64 expanded 4*b^3 - 27*d^2",
+        "binary64 3x3 companion-matrix Francis QR"
+      ]
+    },
+    {
+      "id": "haytham_mirror_caustic",
+      "author": "Ibn al-Haytham",
+      "treatise": "Kitab al-Manazir (Book of Optics, c. 1021, Book V)",
+      "exact_operator": "Distinct real root count of Weierstrass reflection quartic Q(t) = 0 (Python rational Sturm sequence; independent C11 1024-bit integer Rees/Sylvester invariants Delta, P, D)",
+      "near_cliff_regime": "500 adjacent binary64-exact dyadic eye pairs (1,000 instances: 500 two-image, 500 four-image) straddling the exact rational caustic curve inside the unit disk (|A|, |B| < 1)",
+      "control_regime": "125 deep-interior four-image points + 125 well-outside-caustic two-image points",
+      "primary_baselines": [
+        "binary64 4x4 companion-matrix Francis QR",
+        "binary64 quartic discriminant invariants"
+      ]
+    },
+    {
+      "id": "kashi_sexagesimal_contraction",
+      "author": "Jamshid al-Kashi",
+      "treatise": "Risalat al-Watar wa'l-Jayb (Treatise on the Chord and Sine, 1427)",
+      "exact_operator": "Exact monotone base-60 contraction x_{n+1} = (s + 4*x_n^3)/3 (radius-60 equivalent X_{n+1} = (900*S + X_n^3)/2700) on grid M = 60^15 with certified Lipschitz constant L <= 1/64 < 1/60 on [0, 1/16]",
+      "canonical_certification": "sin(1 deg) certified from exact algebraic radical sin(3 deg) to 60^-12 (>21 decimal digits)",
+      "near_cliff_regime": "1,000 exact binary64 dyadic inputs s = m*2^-56 (2^50 <= m < 2^53) targeting half-ULP resolution 1/(2*60^10) below binary64's 53-bit floor",
+      "control_regime": "250 exact binary64 dyadic inputs at coarse tolerance 1/(2*60^5) >> 2^-53",
+      "primary_baselines": [
+        "binary64 al-Kashi fixed-point iteration",
+        "binary64 libm sin(asin(s)/3)"
+      ]
+    },
+    {
+      "id": "biruni_nonagon_chord_bisection",
+      "author": "Abu al-Rayhan al-Biruni",
+      "treatise": "al-Qanun al-Mas'udi (c. 1030, Treatise III) and Istikhraj al-Awtar",
+      "exact_operator": "Exact Sturm isolation and bisection of x^3 - 3*x + 1 = 0 (al-Tusi specialization b=3, d=1, Delta=81) to 60^-12, plus exact integer isqrt and rationalized chord bisection sin(theta/2) = sin(theta)/sqrt(2*(1+cos(theta)))",
+      "near_cliff_regime": "1,000 small-angle Pythagorean rational pairs (p, q) with q/p spanning 5e4 to 2e8; failure threshold rel_err > 1e-6",
+      "control_regime": "250 moderate-angle Pythagorean rational pairs with q/p in [2, 10]",
+      "primary_baselines": [
+        "binary64 naive half-angle sqrt((1 - cos(theta))/2)",
+        "binary64 rationalized half-angle sin(theta)/sqrt(2*(1 + cos(theta)))"
+      ]
+    }
+  ],
+  "kill_gates": {
+    "exact_oracle_failures_max": 0,
+    "five_way_exact_byte_parity_required": true,
+    "control_failures_max": 0,
+    "holm_bonferroni_alpha": "1e-30",
+    "libm_kashi_trig_min_cliff_failures": 500,
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "lean_allowed_axioms": ["propext"],
+    "lean_packages_empty": true
+  },
+  "primary_text_corpus_anchors": [
+    {
+      "family": "tusi_cubic_discriminant",
+      "corpus_relative_path": "03_mathematics/sharaf_al_din_al_tusi_d609h/al_muadilat_al_jabr_wa_al_handasa/02_critical_arabic_edition/roshdi_rashed_al_muadilat_1986/metadata.csv",
+      "bytes": 1560,
+      "sha256": "0851132f6fa6b813f413bd811e90d2d9b41fe130df4e577fd534ad547f943f95"
+    },
+    {
+      "family": "haytham_mirror_caustic",
+      "corpus_relative_path": "04_optics_mechanics_chemistry/al_hasan_ibn_al_haytham_354_430h/kitab_al_manazir/kitab_al_manazir_maqalat_catalog.jsonl",
+      "bytes": 2514,
+      "sha256": "54602e03a089f580fdbff99596ccff7c2d7a478f9f1e1a54c8582bc8478b66a5"
+    },
+    {
+      "family": "kashi_sexagesimal_contraction",
+      "corpus_relative_path": "03_mathematics/ghiyath_al_din_al_kashi_d832h/miftah_al_hisab/02_critical_arabic_edition/al_kashi_miftah_al_hisab_demerdash_cairo_1969/metadata.csv",
+      "bytes": 1066,
+      "sha256": "bcec4cdd0f0a078756f2b7d8fb9457c224de52837e61c7482601f5882edd2c27"
+    },
+    {
+      "family": "biruni_nonagon_chord_bisection",
+      "corpus_relative_path": "02_astronomy/abu_al_rayhan_al_biruni_362_440h/al_qanun_al_masudi/al_biruni_qanun_masudi.jsonl",
+      "bytes": 2862364,
+      "sha256": "9b1a64b861902ba4498670603d46719f02433260f443ca73bf4fd0cc8d605bab"
+    },
+    {
+      "family": "biruni_nonagon_chord_bisection",
+      "corpus_relative_path": "03_mathematics/abu_al_rayhan_al_biruni_362_440h/istikhraj_al_awtar/al_biruni_istikhraj_al_awtar.jsonl",
+      "bytes": 214663,
+      "sha256": "435ddfce3ea793ae8e2afd54da263576b676f099fe0f1c137dbdebe04d884480"
+    }
+  ]
+}
