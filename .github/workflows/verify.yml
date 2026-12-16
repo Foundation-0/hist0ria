@@ -12,6 +12,8 @@ env:
   CUDA_VISIBLE_DEVICES: ""
   WEIGHTS: "0"
   PYTHONDONTWRITEBYTECODE: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "2"
 
 jobs:
   replay:
@@ -28,6 +30,9 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.14"
+      - name: Install CPU matrix dependencies
+        run: |
+          python3 -m pip install --only-binary=:all: -r benchmarks_wave3/requirements.txt
       - name: Recompute certificates and run regression tests
         env:
           MODE: ${{ matrix.mode }}
@@ -41,6 +46,9 @@ jobs:
             python3 "${flags[@]}" "$base/verify_$name.py" --json | cmp - "$base/${name}_certificate.json"
             python3 "${flags[@]}" "$base/test_verify_$name.py"
           done
+          python3 "${flags[@]}" -m unittest discover -s benchmarks_wave2
+          python3 "${flags[@]}" -m unittest discover -s benchmarks_wave3
+          python3 "${flags[@]}" benchmarks_wave3/run.py --check
       - name: Test and run the CPU benchmarks
         env:
           MODE: ${{ matrix.mode }}
@@ -64,6 +72,13 @@ jobs:
           set -euo pipefail
           read -ra flags <<< "$MODE"
           python3 "${flags[@]}" benchmarks/exact-operators/run.py
+      - name: Exercise C kernels with address and undefined behavior sanitizers
+        if: matrix.mode == '-I -B'
+        env:
+          SANITIZE: "1"
+        run: |
+          python3 -I -B -W error -m unittest discover -s benchmarks_wave2
+          python3 -I -B -W error -m unittest discover -s benchmarks_wave3
       - name: Run address and undefined behaviour sanitizers
         if: matrix.mode == '-I -B -W error'
         run: python3 -I -B -W error benchmarks/exact-operators/run.py --sanitize
