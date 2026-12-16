@@ -4,7 +4,19 @@ Excavations into historical science research.
 
 Many scholars and centres of learning left work that has not been fully read. This repository studies such sources one at a time: each is recomputed exactly, tested on its own terms, and then connected to work elsewhere in Foundation-0 where a real connection exists.
 
-**Four historical studies and an atlas.** The studies replay the arithmetic and distinguish computed results from interpretations. Historical attribution remains open where several explanations fit. The original studies are machine-authored and make no priority claims.
+**Five historical studies and an atlas.** The studies replay the arithmetic and distinguish computed results from interpretations. Historical attribution remains open where several explanations fit. The original studies are machine-authored and make no priority claims.
+
+## CPU benchmarks
+
+[Three executable comparisons](benchmarks/) test projective charts,
+byte-residue matrix products, a Kerala series correction and adaptive
+sampling near a rainbow. The table reports the gains, the exact
+obstructions and the cases where a direct modern calculation wins.
+
+[Exact operators](excavations/exact-operators/REPORT.md) compares a cubic
+sine iteration, spherical mirror reflection, rational series corrections
+and plane rotations against modern C11 kernels. Independent integer and
+fraction checks separate exact results from machine timings.
 
 ## What is here
 
@@ -14,6 +26,7 @@ Many scholars and centres of learning left work that has not been fully read. Th
 | [`excavations/transformed-fits`](excavations/transformed-fits/REPORT.md) | Eight cases where a transmitted number disagrees with the computed one, each searched for the transformation that explains it | Arithmetic is certified. Five fits passed Aletheia's Law 2b gate; four cases were not submitted, with reasons. |
 | [Polygon wall](excavations/polygon-wall/) | Precision in Liu Hui’s and Zu Chongzhi’s polygon calculations | The limits depend on the working unit and rounding convention. |
 | [Jing Fang](excavations/jing-fang-table/) | Sixty pitches and a failed prediction from case F6 | The number and string columns agree in 53 rows. Four reconstructions tie. |
+| [Exact operators](excavations/exact-operators/REPORT.md) | Three comparisons of historical procedures with binary64 and fixed-point kernels | The certificates cover the stated domains. Timings and floating-point failures depend on the platform. |
 | [Atlas](atlas/README.md) | Leads for historical studies | Entries drawn from memory require verification. |
 | [CPU benchmarks](benchmarks_wave2/) | Implicit equations, spherical grids and predictive coding | Exact structural checks accompany measured errors and timings on synthetic inputs. |
 | [CPU benchmarks for ML](benchmarks_wave3/) | Zolotarev polar factors and whitening, Gauss log sums, continued fractions for activations | [Measured crossovers](benchmarks_wave3/RESULTS.md) on a single CPU with synthetic gradients, spiked sample covariances and scalar inputs. |
@@ -35,10 +48,11 @@ Each line is stated with its evidence and limits in the reports.
 
 The four excavations need only Python 3 and its standard library. The
 [first CPU suite](benchmarks_wave2/) also needs a C11 compiler. The
-[ML suite](benchmarks_wave3/) adds NumPy and BLAS/LAPACK.
+[ML suite](benchmarks_wave3/) adds NumPy and BLAS/LAPACK; CI installs these two
+pinned wheels from PyPI, so the `verify` job is not fully offline.
 
 ```bash
-for study in other-houses transformed-fits polygon-wall jing-fang-table; do
+for study in other-houses transformed-fits polygon-wall jing-fang-table exact-operators; do
   name="${study//-/_}"
   python3 -I -B "excavations/$study/verify_$name.py" --check
   python3 -I -B "excavations/$study/test_verify_$name.py"

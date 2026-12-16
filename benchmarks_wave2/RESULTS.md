@@ -1,5 +1,7 @@
 # Wave 2 measurements
 
+These tables are `sampled`, local and unchecked: they come from one run on one CPU, and nothing in CI recomputes them. The unit tests cover only the exact witnesses and a few bounds; timing columns vary by run.
+
 11th Gen Intel(R) Core(TM) i9-11900H @ 2.50GHz, cc (GCC) 16.2.1 20260810, Python 3.14.8. Timing varies by run. See the [methods and decision rules](README.md).
 
 ## Implicit laws

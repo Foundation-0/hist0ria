@@ -72,6 +72,8 @@ puts those three intersections on a line. That forces answer 1 at (2,2),
 contradicting 4. Thus a single global projective chart is obstructed,
 even under rescaling. The control still runs both grids and Newton.
 This argument leaves local and piecewise schemes open.
+The root table is machine-checked (`verify_structure` in `oracles.py`).
+The Pappus step is a written proof.
 
 ## What the clocks measure
 

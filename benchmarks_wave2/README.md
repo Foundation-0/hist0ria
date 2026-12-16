@@ -1,7 +1,7 @@
 # Three historical methods on one CPU
 
 [Measurements by budget and operator](RESULTS.md) include the losing
-cases. The references and controls below distinguish exact identities
+cases. Those measured tables are `sampled`, local and unchecked by CI; only the exact witnesses and a few bounds are covered by tests. The references and controls below distinguish exact identities
 from numerical results on a finite sample.
 
 | Experiment | Where it won on this run | Where it fell short |
