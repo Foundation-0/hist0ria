@@ -6,6 +6,18 @@ Many scholars and centres of learning left work that has not been fully read. Th
 
 **Five historical studies and an atlas.** The studies replay the arithmetic and distinguish computed results from interpretations. Historical attribution remains open where several explanations fit. The original studies are machine-authored and make no priority claims.
 
+## The site
+
+[`docs/`](docs/) is a one-page walk through the studies in date order, from Babylon to a proof of 2023. Each chapter states what the source claims, replays the arithmetic in the reader's browser, and ends with what is still open.
+
+It is a static page with no build step. To read it locally:
+
+```sh
+python3 -m http.server -d docs
+```
+
+`node docs/check.js` compares the figures the page computes with the committed certificates. To publish it, set GitHub Pages to deploy from the `main` branch and the `/docs` folder.
+
 ## CPU benchmarks
 
 [Three executable comparisons](benchmarks/) test projective charts,

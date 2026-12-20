@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hist0ria</title>
+<meta name="description" content="A walk through twenty-three centuries of numbers that old scholars left behind, what their last digits hide, and what is still open today.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1433">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the tale</a>
+
+<header class="topbar">
+  <a class="brand" href="#prologue">hist<span>0</span>ria</a>
+  <p class="now" aria-live="off"><span id="now-year">Prologue</span><span id="now-title">The last digit</span></p>
+  <a class="repo" href="https://github.com/Foundation-0/hist0ria">Repository</a>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+</header>
+
+<nav class="rail" aria-label="Chapters">
+  <ol>
+    <li><a href="#prologue"><span>Today</span>The last digit</a></li>
+    <li><a href="#clay"><span>350 BCE</span>A planet on a tablet</a></li>
+    <li><a href="#count"><span>2nd c. BCE</span>The number nobody could explain</a></li>
+    <li><a href="#pitches"><span>1st c. BCE</span>Sixty pitches</a></li>
+    <li><a href="#circle"><span>263</span>The circle and the wall</a></li>
+    <li><a href="#sines"><span>499</span>Twenty-four sines</a></li>
+    <li><a href="#knowing"><span>about 500</span>How to know</a></li>
+    <li><a href="#counting"><span>1088</span>Every word, every board</a></li>
+    <li><a href="#degree"><span>1427</span>The sine of one degree</a></li>
+    <li><a href="#shrine"><span>1800</span>Tablets at the shrine</a></li>
+    <li><a href="#logic"><span>1941</span>One connective</a></li>
+    <li><a href="#packing"><span>2023</span>A wall found in 2023</a></li>
+    <li><a href="#ground"><span>Today</span>Still in the ground</a></li>
+  </ol>
+</nav>
+
+<main id="main">
+
+<!-- ============================================================ PROLOGUE -->
+<section class="hero" id="prologue" data-year="Prologue" data-title="The last digit">
+  <p class="eyebrow">Foundation-0 · excavations into historical science</p>
+  <h1>The scholars of old left numbers we have not finished reading.</h1>
+
+  <div class="ticker" id="ticker">
+    <div class="tk-pair">
+      <p class="tk-row"><span class="tk-label">Handed down</span><span class="tk-num" id="tk-a">176,77<mark>6</mark></span></p>
+      <p class="tk-row"><span class="tk-label">Computed today</span><span class="tk-num" id="tk-b">176,77<mark>7</mark></span></p>
+    </div>
+    <p class="tk-cap" id="tk-cap">Jing Fang, 1st century BCE. The 53rd step in his chain of sixty pitches.</p>
+    <div class="tk-dots" id="tk-dots" role="group" aria-label="Choose a mismatch"></div>
+  </div>
+
+  <div class="hero-text">
+    <p class="lede">A scribe in Babylon. A commentator in third-century China. An astronomer in fifth-century India. Each wrote down figures that still disagree, in their last digits, with what we compute today.</p>
+    <p>This is a walk through twenty-three centuries of those figures. Each chapter takes one source. It says what the text claims, replays the arithmetic, and ends with what nobody has settled yet.</p>
+    <p>Where a figure is marked <span class="ev ev-live">Computed here</span>, your browser has just recalculated it in whole numbers and exact fractions. The same calculations, with their tests and certificates, are in the <a href="https://github.com/Foundation-0/hist0ria">repository</a>.</p>
+  </div>
+
+  <dl class="legend" aria-label="Evidence labels used on this page">
+    <div><dt><span class="ev ev-live">Computed here</span></dt><dd>Recalculated by your browser as you read.</dd></div>
+    <div><dt><span class="ev ev-computed">Computed</span></dt><dd>Recomputed exactly by a study in the repository.</dd></div>
+    <div><dt><span class="ev ev-source">Source-checked</span></dt><dd>Read in a named source during a study.</dd></div>
+    <div><dt><span class="ev ev-recalled">Recalled</span></dt><dd>From the author's memory. Not checked.</dd></div>
+    <div><dt><span class="ev ev-reading">Reading</span></dt><dd>An interpretation. Not a result.</dd></div>
+  </dl>
+
+  <p class="status">The studies behind this page were written by AI agents. No person has reviewed them yet. Nothing in them is claimed as new, and none of them settles who discovered what.</p>
+</section>
+
+<!-- ============================================================ I. BABYLON -->
+<section class="chapter" id="clay" data-year="350 to 50 BCE" data-title="A planet on a tablet">
+  <header class="ch-head">
+    <p class="ch-where"><span class="ch-num">I</span>Babylon · 350 to 50 BCE</p>
+    <h2>A planet on a tablet</h2>
+    <p class="ch-figure">28;15,42,0,<em>44</em></p>
+    <p class="ch-lede">Babylonian scribes followed Jupiter with a rule that works like the area under a graph. Replaying it turned up a rounding trace in a paper from 2016.</p>
+  </header>
+
+  <div class="prose">
+    <p>Clay tablets written between 350 and 50 BCE track Jupiter across the sky. They find how far the planet moves as the area of a trapezoid. One side stands for time and the other for speed. <span class="ev ev-source">Source-checked</span> <cite>Ossendrijver, Science, 2016</cite></p>
+    <p>The scribes wrote numbers in base sixty. In the modern notation, 0;12 means twelve sixtieths. 28;15,42 means 28, plus 15 sixtieths, plus 42 parts of 3,600.</p>
+    <p>In the case replayed here, Jupiter starts at 0;12 degrees a day and slows evenly to 0;9,30 over sixty days. The area of the trapezoid is 10;45 degrees. That is how far the planet has gone. Then a harder question: on which day has it covered half the distance?</p>
+  </div>
+
+  <figure class="plate" id="plate-jupiter">
+    <figcaption><span class="plate-no">Plate I</span>Jupiter's sixty days, as a trapezoid <span class="ev ev-live">Computed here</span></figcaption>
+    <div class="plate-body split">
+      <svg id="jup-svg" viewBox="0 0 548 300" role="img" aria-label="A trapezoid. Speed falls from 0;12 to 0;9,30 degrees a day over sixty days. A vertical line marks the day on which half the distance is covered."></svg>
+      <div class="readouts">
+        <p class="ro"><span>Distance in sixty days</span><b id="jup-total">10;45</b></p>
+        <p class="ro"><span>Half the distance is reached on day</span><b id="jup-exact">28;15,42,0,44,58,33</b></p>
+        <label class="ctl" for="jup-cut">Places kept in the halfway speed: <output id="jup-cut-out">5</output></label>
+        <input type="range" id="jup-cut" min="1" max="11" value="5" step="1">
+        <p class="ro"><span>Speed, cut there</span><b id="jup-vel">0;10,49,20,44,58</b></p>
+        <p class="ro"><span>Day that follows from it</span><b id="jup-time">28;15,42,0,48</b></p>
+        <p class="verdict" id="jup-verdict">This is the value the 2016 paper prints.</p>
+      </div>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>The exact day is 28;15,42,0,44,58,33 and the digits never end, because the answer involves a square root. The 2016 paper prints 28;15,42,0,48. The two part ways in the fifth place.</p>
+    <p>The paper also prints the planet's speed at the halfway point, to five places: 0;10,49,20,44,58. Cut the speed there, then work out the day, and 28;15,42,0,48 comes out exactly. Cutting at any of ten other places does not give it. Nothing in the paper's argument depends on this digit. <span class="ev ev-computed">Computed</span></p>
+    <p>So the first secret on this walk is a modern one. A printed number that looks slightly off can be the exact answer to a slightly different question. The rest of the tale applies that idea to older and stranger figures.</p>
+
+    <h3>Six cells on an older tablet</h3>
+    <p>The tablet known as Plimpton 322 lists fifteen right triangles. Its rows follow one generating rule, except in six cells. Five of the six are single slips of a scribe's hand. <span class="ev ev-computed">Computed</span> <span class="ev ev-recalled">Recalled</span> <span class="note">The tablet's figures were typed from memory in the study, not read from a transliteration.</span></p>
+  </div>
+
+  <div class="table-wrap" tabindex="0">
+    <table class="ledger" id="plimpton">
+      <thead><tr><th>Cell</th><th>On the tablet</th><th>The rule gives</th><th>The slip</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <aside class="open">
+    <h3>Still open</h3>
+    <p>Row 2 of Plimpton 322. The tablet has 3,12,1 for the diagonal where the rule gives 1,20,25. No sum, difference or product of the row's own numbers explains it.</p>
+  </aside>
+  <p class="more">In the repository: <a href="https://github.com/Foundation-0/hist0ria/blob/main/excavations/transformed-fits/REPORT.md">transformed-fits</a>, cases F5 and F7.</p>
+</section>
+
+<!-- ============================================================ II. HIPPARCHUS -->
+<section class="chapter" id="count" data-year="2nd century BCE" data-title="The number nobody could explain">
+  <header class="ch-head">
+    <p class="ch-where"><span class="ch-num">II</span>Hipparchus · 2nd century BCE</p>
+    <h2>The number nobody could explain</h2>
+    <p class="ch-figure">103,049</p>
+    <p class="ch-lede">Plutarch says Hipparchus counted 103,049 compound statements. For about two thousand years no one knew what he had counted.</p>
+  </header>
+
+  <div class="prose">
+    <p>Plutarch reports that Hipparchus counted the compound propositions that can be built from ten simple ones, and got 103,049. <span class="ev ev-source">Source-checked</span></p>
+    <p>The number went unexplained until 1994, when David Hough recognised it. It is the tenth little Schröder number: the number of ways to put brackets into a string of ten letters. <span class="ev ev-source">Source-checked</span> <cite>Stanley, 1997</cite></p>
+    <p>The same numbers count something you can draw. Take a polygon and cut it along diagonals that do not cross. A polygon with eleven sides can be cut in 103,049 ways, counting the uncut polygon as one. Of these, 4,862 cut it all the way into triangles. <span class="ev ev-computed">Computed</span></p>
+  </div>
+
+  <figure class="plate" id="plate-count">
+    <figcaption><span class="plate-no">Plate II</span>Every way to cut a polygon <span class="ev ev-live">Computed here</span></figcaption>
+    <div class="plate-body">
+      <div class="ctl-row">
+        <label class="ctl" for="cnt-n">Letters in the string: <output id="cnt-n-out">5</output></label>
+        <input type="range" id="cnt-n" min="2" max="10" value="5" step="1">
+      </div>
+      <ol class="seq" id="cnt-seq" aria-label="The little Schröder numbers for one to ten letters"></ol>
+      <p class="verdict" id="cnt-verdict"></p>
+      <div class="cuts" id="cnt-cuts"></div>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>In the study, three methods that share no code all give 103,049: a recurrence, a direct count of bracketings, and a formula for polygon cuts. The plate above uses the recurrence, and for small shapes it lists every cut. Hipparchus had none of this notation, and his number is right.</p>
+  </div>
+
+  <aside class="open">
+    <h3>Still open</h3>
+    <p>Plutarch gives a second number, 310,952. The matching count is 310,954. One published explanation is a copyist who read the numeral for 4 as short for the word “two” (Netz, reported by Acerbi in 2003). A second candidate fits exactly, and Acerbi rejects it because Stoic logic does not allow it. Nothing else in the text can tell them apart. The difference of 2 stands.</p>
+  </aside>
+  <p class="more">In the repository: <a href="https://github.com/Foundation-0/hist0ria/blob/main/excavations/other-houses/REPORT.md">other-houses</a>, thread 1, and <a href="https://github.com/Foundation-0/hist0ria/blob/main/excavations/transformed-fits/REPORT.md">transformed-fits</a>, case F4.</p>
+</section>
+
+<!-- ============================================================ III. JING FANG -->
+<section class="chapter" id="pitches" data-year="1st century BCE" data-title="Sixty pitches">
+  <header class="ch-head">
+    <p class="ch-where"><span class="ch-num">III</span>Han China · 1st century BCE</p>
+    <h2>Sixty pitches and a table that checks itself</h2>
+    <p class="ch-figure">176,77<em>6</em></p>
+    <p class="ch-lede">A list of sixty pitch lengths carries its own error check. It was written into the table two thousand years ago.</p>
+  </header>
+
+  <div class="prose">
+    <p>The Later Han treatise on pitch pipes records sixty pitches worked out by Jing Fang. It states the rule. Start from 177,147. For a pitch generated downward, multiply by two and divide by three. For one generated upward, multiply by four and divide by three. <span class="ev ev-source">Source-checked</span></p>
+    <p>Every step multiplies by a power of two and divides by three. Such a chain never returns exactly to its starting note, because no power of three equals a power of two. After 53 steps it comes very close: 3<sup>53</sup> is only slightly larger than 2<sup>84</sup>. The exact 53rd value is 176,777 and a fraction. The table says 176,776. <span class="ev ev-live">Computed here</span></p>
+    <p>Each entry gives the same quantity three times: as a whole number, as a pipe length, and as a string length written as a quotient with a remainder over 19,683. Two columns that write one number in two notations can check each other.</p>
+  </div>
+
+  <figure class="plate" id="plate-pitches">
+    <figcaption><span class="plate-no">Plate III</span>Sixty pitches on an octave of 53 equal steps <span class="ev ev-live">Computed here</span></figcaption>
+    <div class="plate-body split">
+      <svg id="jf-svg" viewBox="0 0 420 420" role="img" aria-label="A circle divided into 53 equal steps. Each pitch in the chain is a dot on the step it lands on."></svg>
+      <div class="readouts">
+        <label class="ctl" for="jf-k">Step in the chain: <output id="jf-k-out">53</output></label>
+        <input type="range" id="jf-k" min="0" max="59" value="53" step="1">
+        <p class="ro"><span>Name in the table</span><b id="jf-name" lang="zh-Hant">色育</b></p>
+        <p class="ro"><span>Number column</span><b id="jf-number">176,776</b></p>
+        <p class="ro"><span>What the string column implies</span><b id="jf-string">176,776</b></p>
+        <p class="ro"><span>Exact value, cut off</span><b id="jf-exact">176,777</b></p>
+        <p class="ro"><span>Lands on step</span><b id="jf-step">0 of 53</b></p>
+        <p class="verdict" id="jf-verdict"></p>
+        <div class="btn-row">
+          <button type="button" id="jf-play-a">Hear step 0</button>
+          <button type="button" id="jf-play-b">Hear step 53</button>
+          <button type="button" id="jf-play-both">Hear both together</button>
+        </div>
+        <p class="note">The lengths set the ratio between the two tones. The starting pitch is an arbitrary choice for this page.</p>
+      </div>
+    </div>
+    <ul class="tally" id="jf-tally"></ul>
+  </figure>
+
+  <div class="prose">
+    <p>In 53 of the 60 entries the number and the string agree exactly. Change any single digit in any of those 53 numbers, 2,728 changes in all, and the string column catches every one.</p>
+    <p>The seven that fail are Jiexing, Ligong, Weimao, Bailü, Nanshou, Fenwu and Nanshi. For Jiexing the number reads 119,103 and the string implies 109,103. A printed commentary already proposes that correction. <span class="ev ev-source">Source-checked</span></p>
+    <p>A second test shares no code with the first. Cut the octave into 53 equal steps. The pitches of the chain land on those steps one after another, and the first 53 fill all 53 steps. Of the sixty numbers in the table, 59 land on their step. The one that does not is Jiexing. With 12 equal steps, only 12 of the sixty can be told apart.</p>
+
+    <h3>A prediction that failed</h3>
+    <p>Before the source was read, an earlier study knew one figure, 176,776, from memory. One rounding convention out of 26 produced it: keep the lengths in 27ths and cut off at every step. That convention predicted four more figures. Then the table was read. One of the four was right. The candidate was withdrawn.</p>
+    <p>This is the case the method warns about. One number explained by one free choice proves nothing. The failure stays on this page because it stays in the studies.</p>
+  </div>
+
+  <aside class="open">
+    <h3>Still open</h3>
+    <p>No single rounding convention reproduces the table. The best of 41 matches 45 entries of 60. Four reconstructions tie at 13 disagreements. Steps 23, 44, 45 and 50 are off even though both columns agree there. The transcription has not been collated in full against a printed edition.</p>
+  </aside>
+  <p class="more">In the repository: <a href="https://github.com/Foundation-0/hist0ria/tree/main/excavations/jing-fang-table">jing-fang-table</a>.</p>
+</section>
+
+<!-- ============================================================ IV. LIU HUI -->
+<section class="chapter" id="circle" data-year="263" data-title="The circle and the wall">
+  <header class="ch-head">
+    <p class="ch-where"><span class="ch-num">IV</span>China · 263</p>
+    <h2>The circle and the wall</h2>
+    <p class="ch-figure"><span class="frac"><sup><em>36</em></sup>⁄<sub>625</sub></span></p>
+    <p class="ch-lede">Liu Hui's working figures differ from the true values in their last digits. The differences are the fingerprint of his procedure.</p>
+  </header>
+
+  <div class="prose">
+    <p>In 263 Liu Hui wrote a commentary on the <i>Nine Chapters</i>, an older book of problems. To measure the circle he puts a hexagon inside it and doubles the sides: 12, 24, 48, 96. His circle has a radius of 10 <i>cun</i>, which he counts as one million <i>hu</i>. At each step he states the squared side as a whole number of square <i>hu</i>. Nine times he writes that the remaining fraction is discarded. <span class="ev ev-source">Source-checked</span></p>
+    <p>His figure for the 12-sided polygon is 267,949,19<b>3,445</b>. The true value, cut off, is 267,949,19<b>2,431</b>. The last four digits differ.</p>
+    <p>Before calling that an error, replay his step. Quarter the squared side. Take the long leg by square root. Subtract it from the radius. Square that. Add the quarter back. The only freedom is in how remainders are kept: zero to five decimal places of a <i>hu</i>, cut off or rounded. That makes twelve conventions.</p>
+  </div>
+
+  <figure class="plate" id="plate-liu">
+    <figcaption><span class="plate-no">Plate IV</span>Liu Hui's seven working figures, replayed <span class="ev ev-live">Computed here</span></figcaption>
+    <div class="plate-body">
+      <div class="ctl-row">
+        <fieldset class="seg" id="liu-places">
+          <legend>Decimal places of a <i>hu</i> kept in the long leg</legend>
+        </fieldset>
+        <fieldset class="seg" id="liu-mode">
+          <legend>Remainders are</legend>
+        </fieldset>
+      </div>
+      <div class="table-wrap" tabindex="0">
+        <table class="ledger digits" id="liu-table">
+          <thead><tr><th>Figure in his text</th><th>He writes</th><th>The replay gives</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="verdict" id="liu-verdict"></p>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>Exactly one convention regenerates all seven: keep the long leg to one decimal place and cut off every remainder. The text itself says that one further place is kept below the <i>hu</i>. <span class="ev ev-source">Source-checked</span></p>
+    <p>Choosing a convention with all seven figures in view proves less than it seems. So the study fixes the convention on the first figure alone. Four conventions fit it. One of the four then predicts all five figures that follow. No other convention matches even one of them. <span class="ev ev-computed">Computed</span></p>
+
+    <h3>Thirty-six</h3>
+    <p>He gives the areas of the 96- and 192-sided polygons as 313 and 584/625 and 314 and 64/625. They differ by <span id="liu-diff">105/625</span>. A third of that is <span id="liu-third">35/625</span>. He adds 36/625.</p>
+    <p>Add 35/625 and the area is <span id="liu-sum">314.1584</span>. Round to hundredths and it is <span id="liu-round">314.16</span>, the 314 and 4/25 he states. And 314.16 less his 192-sided area is exactly <span id="liu-back">36/625</span>. The 36 is his rounded result, written back as a fraction. <span class="ev ev-live">Computed here</span></p>
+    <p>A second reading needs no free choice either. The true gap between the circle and his 192-sided area is between 35.5 and 36.5 parts of 625, so 36 is also simply the right whole number. The two readings do not exclude each other.</p>
+
+    <h3>The wall</h3>
+    <p>Each doubling adds less than the one before. The amount shrinks about sixteenfold per step. Once it drops below one working unit, doubling the polygon changes nothing that the unit can record.</p>
+  </div>
+
+  <figure class="plate" id="plate-wall">
+    <figcaption><span class="plate-no">Plate V</span>What each doubling adds, against the working unit <span class="ev ev-live">Computed here</span></figcaption>
+    <div class="plate-body">
+      <fieldset class="seg" id="wall-radius">
+        <legend>Working unit</legend>
+      </fieldset>
+      <div class="table-wrap chart-wide" tabindex="0" role="group" aria-label="Chart, scrolls sideways on a narrow screen"><svg id="wall-svg" viewBox="0 0 760 330" role="img" aria-label="A bar for each doubling shows the amount added to the squared side, on a scale of powers of ten. A horizontal line marks one working unit."></svg></div>
+      <p class="verdict" id="wall-verdict"></p>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>With Liu Hui's unit the amount added first falls below one <i>hu</i> at the polygon of 6,144 sides. Replayed with his convention, the additions run 1,122, then 70, then 4, then 0. The last polygon his unit can resolve has 3,072 sides. The last polygon his text names has 3,072 sides.</p>
+    <p>Zu Chongzhi's method is lost. The Book of Sui preserves his unit, a diameter of one hundred million, and his bounds for π: 3.1415926 and 3.1415927. With that unit the wall stands at the polygon of 24,576 sides. That is also the largest polygon whose side his bounds need, if he used Liu Hui's inequality. <span class="ev ev-computed">Computed</span> <span class="note">That he used the inequality is the usual reconstruction.</span> <span class="ev ev-recalled">Recalled</span></p>
+    <p>The study makes no claim about intent. A unit chosen to match the accuracy wanted puts the wall near the last polygon needed, whoever chooses it.</p>
+  </div>
+
+  <aside class="open">
+    <h3>Still open</h3>
+    <p>The text describes a check with the 3,072-sided polygon. With sides kept in whole <i>hu</i>, that check cannot return the value the text says it does. It needs one more decimal place. Whether Liu Hui or a later hand wrote the passage is debated, and this result bears on the question without settling it. Zu Chongzhi's own working has not survived.</p>
+  </aside>
+  <p class="more">In the repository: <a href="https://github.com/Foundation-0/hist0ria/blob/main/excavations/transformed-fits/REPORT.md">transformed-fits</a>, case F1, and <a href="https://github.com/Foundation-0/hist0ria/tree/main/excavations/polygon-wall">polygon-wall</a>.</p>
+</section>
+
+<!-- ============================================================ V. ARYABHATA -->
+<section class="chapter" id="sines" data-year="499" data-title="Twenty-four sines">
+  <header class="ch-head">
+    <p class="ch-where"><span class="ch-num">V</span>India · 499</p>
+    <h2>Twenty-four sines</h2>
+    <p class="ch-figure">22<em>5</em></p>
+    <p class="ch-lede">Āryabhaṭa gives a table of sines and a rule for building it. Read as written, the rule does not build the table.</p>
+  </header>
+
+  <div class="prose">
+    <p>The <i>Āryabhaṭīya</i> of 499 gives 24 sines for a circle of radius 3438, one for every 3¾ degrees. It lists them as differences, and it gives a rule for those differences.</p>
+    <p>Against the true values rounded to the nearest whole number, five entries are off by one. Entries 6 and 7 are one too small. Entries 16, 17 and 18 are one too large. <span class="ev ev-computed">Computed</span> <span class="note">The same five are listed by Yano, 2019.</span> <span class="ev ev-source">Source-checked</span></p>
+    <p>The rule says: each difference is the one before it, less the sine so far divided by 225. Carried in exact fractions and rounded at the end, with the divisor 225, the rule matches only 7 of the 24 entries.</p>
+  </div>
+
+  <figure class="plate" id="plate-sines">
+    <figcaption><span class="plate-no">Plate VI</span>Three ways to look at the table <span class="ev ev-live">Computed here</span></figcaption>
+    <div class="plate-body">
+      <fieldset class="seg" id="sin-mode">
+        <legend>Show</legend>
+      </fieldset>
+      <div class="ctl-row" id="sin-divisor-row">
+        <label class="ctl" for="sin-d">Divisor in the rule: <output id="sin-d-out">225</output></label>
+        <input type="range" id="sin-d" min="2000" max="2600" value="2250" step="1">
+      </div>
+      <ol class="cells" id="sin-cells" aria-label="The 24 entries of the sine table"></ol>
+      <p class="verdict" id="sin-verdict"></p>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>No divisor between 200 and 260 misses fewer than 11 entries when the running sums are rounded. The study proves this for every real divisor in that range, including those between the stops of the slider. <span class="ev ev-computed">Computed</span></p>
+    <p>One divisor turns the rule into an exact identity. It lies between 233;31 and 233;32 in base sixty. A thousand years after Āryabhaṭa, Nīlakaṇṭha's <i>Tantrasaṅgraha</i> gives 233½, and its commentator gives 233;32. <span class="ev ev-source">Source-checked</span> <cite>Gupta, 1972</cite></p>
+    <p>In 1997 Takao Hayashi proposed how the table could have been made. Round the differences, not the sums. Two entries then come out one too high. Lower by one the first difference that was rounded upward, the sixth. Replayed exactly, this reproduces 24 of 24 entries.</p>
+  </div>
+
+  <aside class="open">
+    <h3>Still open</h3>
+    <p>How the table was made. Hayashi notes that lowering the eighth difference would also satisfy the two anchor entries, and only the full table tells the two choices apart. A separate fit describes all 22 free entries with one rounding threshold between 0.7022 and 0.7205, and no known rounding convention has a threshold near 0.71. Who built the table, and by which steps, remains unresolved.</p>
+  </aside>
+  <p class="more">In the repository: <a href="https://github.com/Foundation-0/hist0ria/blob/main/excavations/other-houses/REPORT.md#%C4%81ryabha%E1%B9%ADas-sine-differences">other-houses</a> and <a href="https://github.com/Foundation-0/hist0ria/blob/main/excavations/transformed-fits/REPORT.md">transformed-fits</a>, case F2.</p>
+</section>
+
+<!-- ============================================================ VI. KNOWING -->
+<section class="chapter" id="knowing" data-year="about 500" data-title="How to know">
+  <header class="ch-head">
+    <p class="ch-where"><span class="ch-num">VI</span>Dignāga, about 500 · Peirce, 1884</p>
+    <h2>How to know</h2>
+    <p class="ch-figure">2 <span class="of">of</span> 9</p>
+    <p class="ch-lede">Old texts also say how a claim should be tested. Two of them state rules that these excavations follow.</p>
+  </header>
+
+  <div class="prose">
+    <p>About the year 500 the logician Dignāga laid out a wheel of reasons. Suppose a sign is offered as evidence of some property. The sign may appear in all, some or none of the cases known to have the property. It may appear in all, some or none of the cases known to lack it. That gives nine combinations. <span class="ev ev-source">Source-checked</span></p>
+  </div>
+
+  <figure class="plate" id="plate-wheel">
+    <figcaption><span class="plate-no">Plate VII</span>Dignāga's nine cases <span class="ev ev-live">Computed here</span></figcaption>
+    <div class="plate-body">
+      <div class="wheel" id="wheel" role="table" aria-label="The wheel of reasons"></div>
+      <p class="verdict" id="wheel-verdict">Choose a cell.</p>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>Two of the nine are sound. The sign must appear in no case that lacks the property, and in at least one case that has it. Two are contradictory. Five settle nothing.</p>
+    <p>Read today, the two conditions are a negative control and a check that the test can fire at all. <span class="ev ev-reading">Reading</span></p>
+    <p>In 1884 and 1885 Charles Peirce and Joseph Jastrow ran an experiment on small differences in sensation. A shuffled pack of 25 cards decided the order of trials, and a screen hid the operator from the subject. It is widely described as the first properly randomised experiment. <span class="ev ev-source">Source-checked</span> <span class="note">“First” rests on secondary sources.</span></p>
+
+    <blockquote class="pull">
+      <p>The duty of one who investigates the writings of scientists, if learning the truth is his goal, is to make himself an enemy of all that he reads … He should also suspect himself as he performs his critical examination of it.</p>
+      <footer>Ibn al-Haytham, <cite>Doubts on Ptolemy</cite> <span class="ev ev-recalled">Recalled</span> <span class="note">The wording has not been checked against a source.</span></footer>
+    </blockquote>
+
+    <h3>The four steps of an excavation</h3>
+    <ol class="steps">
+      <li><b>Read the source on its own terms.</b> State what the text claims in its own units and notation before comparing it with anything modern.</li>
+      <li><b>Recompute exactly.</b> Whole numbers, exact fractions and certified intervals. No floating point.</li>
+      <li><b>If the numbers disagree, search before accepting the mismatch.</b> A handed-down number may be the right answer to a slightly different question: another rounding, another unit, another notation.</li>
+      <li><b>Only then connect</b> the source to other work.</li>
+    </ol>
+    <p>The search in step 3 has to be able to fail. A fit of one figure with one free choice is not accepted. Most single-number puzzles in old texts end there, and saying so is a result.</p>
+
+    <h3>A smaller secret in Plato</h3>
+    <p>In the <i>Republic</i>, before the cave, comes the Divided Line. Cut a line in a ratio, then cut each part in the same ratio. The two middle segments always come out equal. Plato does not say so. Stocks pointed it out in 1911. <span class="ev ev-source">Source-checked</span></p>
+  </div>
+
+  <figure class="plate small" id="plate-line">
+    <figcaption><span class="plate-no">Plate VIII</span>The Divided Line <span class="ev ev-live">Computed here</span></figcaption>
+    <div class="plate-body">
+      <label class="ctl" for="line-r">Ratio of the first cut: <output id="line-r-out">13 to 7</output></label>
+      <input type="range" id="line-r" min="1" max="19" value="13" step="1">
+      <div class="line-bar" id="line-bar" aria-hidden="true"></div>
+      <p class="verdict" id="line-verdict"></p>
+    </div>
+  </figure>
+
+  <p class="more">In the repository: <a href="https://github.com/Foundation-0/hist0ria/blob/main/METHOD.md">METHOD.md</a> and <a href="https://github.com/Foundation-0/hist0ria/blob/main/excavations/other-houses/REPORT.md">other-houses</a>, thread 4.</p>
+</section>
+
+<!-- ============================================================ VII. COUNTING -->
+<section class="chapter" id="counting" data-year="8th century to 1088" data-title="Every word, every board">
+  <header class="ch-head">
+    <p class="ch-where"><span class="ch-num">VII</span>al-Khalīl, 8th century · Shen Kuo, 1088</p>
+    <h2>Every word, every board</h2>
+    <p class="ch-figure">3<sup>361</sup></p>
+    <p class="ch-lede">Two scholars counted things far too many to list. One count survives garbled. The other is short by a single character.</p>
+  </header>
+
+  <div class="prose">
+    <p>al-Khalīl ibn Aḥmad, in the eighth century, is credited with counting every possible Arabic word of two to five letters in which no letter repeats. The total handed down is 12,305,412. <span class="ev ev-source">Source-checked</span> <cite>al-Suyūṭī, quoting Ḥamza al-Iṣfahānī</cite></p>
+    <p class="sum" id="khalil-sum">756 + 19,656 + 491,400 + 11,793,600 = 12,305,412</p>
+    <p>The sum checks. <span class="ev ev-live">Computed here</span> The three-letter figure is garbled in the text as it has come down. The total requires 19,656.</p>
+    <p>In 1088 Shen Kuo asked how many ways a Go board can be filled. The board has 361 points, and each is empty, black or white. The answer is three multiplied by itself 361 times. To say how large that is, he states how many times the word for ten thousand must be written: 43.</p>
+  </div>
+
+  <figure class="plate" id="plate-go">
+    <figcaption><span class="plate-no">Plate IX</span>Every position on a Go board <span class="ev ev-live">Computed here</span></figcaption>
+    <div class="plate-body">
+      <p class="bignum" id="go-number" aria-label="Three to the power 361, written out in groups of four digits"></p>
+      <p class="verdict" id="go-verdict"></p>
+      <div class="table-wrap" tabindex="0">
+        <table class="ledger digits" id="go-table">
+          <thead><tr><th>Points</th><th>In the text</th><th>Exact power of three</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="chain" id="go-chain"></p>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>The main text says 43. A small-print note beside it says 52, records the variant 43, and later says to multiply by ten thousand 43 times. Fifty-two would overshoot by 35 orders of magnitude. <span class="ev ev-source">Source-checked</span></p>
+    <p>Seven figures appear in the passage. Four are exact powers of three. The figure for one row of nineteen points is short by exactly 100,000,000. One character, a single “one”, is missing.</p>
+    <p>His quickest method: take the figure for one row, square it, cube the result, cube again, and multiply once more by the row figure. That reaches the full board in six multiplications. Six is the fewest possible. He says “only five”, counting from the squared figure he has just given.</p>
+  </div>
+
+  <aside class="open">
+    <h3>Still open</h3>
+    <p>The figures for 36 points and for two rows agree with the exact values in their first ten digits and not after. Both are even, so neither can be a power of three. No single slip in the set tried explains them.</p>
+  </aside>
+  <p class="more">In the repository: <a href="https://github.com/Foundation-0/hist0ria/blob/main/excavations/transformed-fits/REPORT.md">transformed-fits</a>, case F3, and <a href="https://github.com/Foundation-0/hist0ria/blob/main/excavations/other-houses/REPORT.md">other-houses</a>, thread 3.</p>
+</section>
+
+<!-- ============================================================ VIII. ONE DEGREE -->
+<section class="chapter" id="degree" data-year="1400 to 1427" data-title="The sine of one degree">
+  <header class="ch-head">
+    <p class="ch-where"><span class="ch-num">VIII</span>Kerala, about 1400 · Samarkand, 1424 to 1427</p>
+    <h2>The sine of one degree</h2>
+    <p class="ch-figure">0;1,2,49,43,11</p>
+    <p class="ch-lede">A table of sines stands on its smallest entry. al-Kāshī found the sine of one degree by solving a cubic, one base-sixty digit after another.</p>
+  </header>
+
+  <div class="prose">
+    <p>al-Kāshī starts from the sine of a triple angle. A known three-degree sine gives a cubic equation for the one-degree sine: three times the unknown, less four times its cube, equals the sine of three degrees. His treatise on the chord and sine is lost. Surviving accounts date it to 1424 to 1427 and describe corrections made digit by digit in base sixty. <span class="ev ev-source">Source-checked</span> <cite>Azarian; Savadi; Strick</cite></p>
+    <p>The cubic can be solved by feeding a guess back into itself. Start with a third of the three-degree sine. Each pass fixes more digits.</p>
+  </div>
+
+  <figure class="plate" id="plate-kashi">
+    <figcaption><span class="plate-no">Plate X</span>Six passes through the cubic <span class="ev ev-live">Computed here</span></figcaption>
+    <div class="plate-body">
+      <div class="table-wrap" tabindex="0">
+        <table class="ledger digits" id="kashi-table">
+          <thead><tr><th>Pass</th><th>Sine of one degree, so far</th><th>Digits settled</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="verdict" id="kashi-verdict"></p>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>The study proves that six passes pin the sine of one degree between 0.01745240643728351281 and 0.01745240643728351282. <span class="ev ev-computed">Computed</span></p>
+    <p>Is the old method still worth using? The study timed it against modern code on one processor. When the input is already a triple sine, the cubic reaches errors below the spacing of ordinary machine numbers. When the input is an angle, a direct modern formula is over three times faster.</p>
+
+    <h3>Kerala: stopping an endless sum early</h3>
+    <p>In the Kerala tradition of Mādhava and Nīlakaṇṭha, the circle is measured with an endless sum: one, less a third, plus a fifth, less a seventh, and so on. It closes in on a quarter of π very slowly. The Kerala texts add an end correction that stands in for all the terms left out. <span class="ev ev-source">Source-checked</span> <cite>Srinivas, 2005</cite></p>
+  </div>
+
+  <figure class="plate" id="plate-madhava">
+    <figcaption><span class="plate-no">Plate XI</span>The circle series, with and without its end corrections <span class="ev ev-live">Computed here</span></figcaption>
+    <div class="plate-body">
+      <div class="ctl-row">
+        <label class="ctl" for="mad-n">Terms of the series: <output id="mad-n-out">3</output></label>
+        <input type="range" id="mad-n" min="1" max="40" value="3" step="1">
+      </div>
+      <div class="table-wrap" tabindex="0">
+        <table class="ledger digits" id="mad-table">
+          <thead><tr><th></th><th>Value for π</th><th>Digits right</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="verdict" id="mad-verdict"></p>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>Three terms with the third correction give 161/205 for a quarter of π. With each better correction the error falls faster: as the third, fifth and seventh power of the number of terms. <span class="ev ev-computed">Computed</span></p>
+    <p>The study also stretched the correction to other inputs, which is a modern choice. There it loses. At its worst it misses by 0.0035, where two modern approximations of the same size stay below 0.0011 and 0.0001. The result at the end point survives.</p>
+    <p>Two centuries before al-Kāshī, Sharaf al-Dīn al-Ṭūsī found that x²(a − x) is greatest at x = 2a/3. <span class="ev ev-computed">Computed</span></p>
+  </div>
+
+  <aside class="open">
+    <h3>Still open</h3>
+    <p>Whether al-Ṭūsī used a derivative to find his maximum is disputed. Rashed argues that he did, and Hogendijk argued in 1989 that he did not. In one modern reconstruction of al-Kāshī's working, the last base-sixty digit of the printed chord is explained only for the final halving. The earlier discrepancy is open, and a single digit cannot establish a rounding practice or a textual error.</p>
+  </aside>
+  <p class="more">In the repository: <a href="https://github.com/Foundation-0/hist0ria/blob/main/excavations/exact-operators/REPORT.md">exact-operators</a> and <a href="https://github.com/Foundation-0/hist0ria/blob/main/benchmarks/kerala.md">benchmarks/kerala</a>.</p>
+</section>
+
+<!-- ============================================================ IX. SHRINE -->
+<section class="chapter" id="shrine" data-year="1712 to 1822" data-title="Tablets at the shrine">
+  <header class="ch-head">
+    <p class="ch-where"><span class="ch-num">IX</span>Edo Japan · 1712 to 1822</p>
+    <h2>Tablets at the shrine</h2>
+    <p class="ch-figure">4,862</p>
+    <p class="ch-lede">In Edo Japan, geometry problems were written on wooden tablets and hung at shrines. Two of them state theorems that later carried other names.</p>
+  </header>
+
+  <div class="prose">
+    <p>A wooden tablet hung at a shrine in Tsuruoka in 1800 states a theorem. Draw a four-sided figure inside a circle. Cut it into two triangles along either diagonal. Draw the largest circle that fits inside each triangle. Whichever diagonal you choose, the two radii add to the same total. <span class="ev ev-source">Source-checked</span> <cite>Uegaki, 2001</cite></p>
+    <p>The same holds for any number of sides and any way of cutting into triangles. That general form was reported by Mikami in 1905.</p>
+  </div>
+
+  <figure class="plate" id="plate-sangaku">
+    <figcaption><span class="plate-no">Plate XII</span>One polygon, cut every way <span class="ev ev-illus">Illustration</span></figcaption>
+    <div class="plate-body split">
+      <svg id="san-svg" viewBox="0 0 420 420" role="img" aria-label="A polygon inscribed in a circle, cut into triangles, with a circle inscribed in each triangle."></svg>
+      <div class="readouts">
+        <fieldset class="seg" id="san-sides">
+          <legend>Sides</legend>
+        </fieldset>
+        <div class="btn-row">
+          <button type="button" id="san-next">Cut another way</button>
+        </div>
+        <p class="ro"><span>Cut</span><b id="san-index">1 of 14</b></p>
+        <p class="ro"><span>Sum of the radii</span><b id="san-sum" class="steady"></b></p>
+        <p class="ro"><span>Sum of the squared radii</span><b id="san-sq"></b></p>
+        <p class="note">Drawn with ordinary machine numbers and shown to six places. The exact check, on polygons with rational coordinates, is in the study.</p>
+      </div>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>The study checked this exactly for polygons of 4 to 11 sides. At 11 sides there are 4,862 ways to cut into triangles. They are the same 4,862 that sit inside Hipparchus's count. As a control, the sum of the squared radii does change with the cut. It takes 3,480 different values at 11 sides. <span class="ev ev-computed">Computed</span></p>
+
+    <h3>Six spheres</h3>
+    <p>Four circles that all touch one another obey one equation in their curvatures. Descartes found it in 1643. Yamaji Nushizumi stated a form of it in Japan in 1751. In 1936 Soddy described the hexlet: a necklace of exactly six spheres around three touching spheres. The same figure was on a tablet dedicated to Samukawa Shrine in 1822. <span class="ev ev-source">Source-checked</span></p>
+    <p>There is a hexlet in whole numbers. Fix three spheres with curvatures −1, 2 and 3. The necklace then has curvatures <span id="hexlet-chain">2, 3, 5, 6, 5, 3</span> and closes. <span class="ev ev-live">Computed here</span></p>
+    <p>The necklace closes after six spheres in three dimensions and in no other dimension. The argument is derived in the study and has not been machine-checked. <span class="ev ev-reading">Reading</span></p>
+
+    <h3>One line of arithmetic</h3>
+    <p>Seki Takakazu's method was published in 1712. From the perimeters <i>a</i>, <i>b</i>, <i>c</i> of three polygons, each with twice the sides of the last, he formed</p>
+    <p class="formula"><i>b</i> + (<i>b</i> − <i>a</i>)(<i>c</i> − <i>b</i>) / ((<i>b</i> − <i>a</i>) − (<i>c</i> − <i>b</i>))</p>
+    <p>and reported 3.14159265359 “slightly less”. The rule is now named after Aitken, who published it in 1926. <span class="ev ev-source">Source-checked</span> <cite>Osada, 2009</cite></p>
+  </div>
+
+  <figure class="plate" id="plate-seki">
+    <figcaption><span class="plate-no">Plate XIII</span>Seki's rule on two sets of polygons <span class="ev ev-live">Computed here</span></figcaption>
+    <div class="plate-body">
+      <div class="table-wrap" tabindex="0">
+        <table class="ledger digits" id="seki-table">
+          <thead><tr><th></th><th>Value for π</th><th>Error below</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="verdict" id="seki-verdict"></p>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>al-Kāshī had computed π from a polygon of 3 × 2<sup>28</sup> sides. Apply Seki's rule to his last three polygons and the number of correct digits doubles. One line of arithmetic from Edo Japan, used on the Samarkand data.</p>
+    <p>The rule is exact whenever the error shrinks by a fixed ratio. When that ratio is one quarter, it is the same as the one-third rule Liu Hui used in 263. <span class="ev ev-computed">Computed</span></p>
+  </div>
+
+  <aside class="open">
+    <h3>Still open</h3>
+    <p>Where the theorem for any number of sides first arose. The repository's atlas recalls that about 900 temple tablets survive and that most are untranslated. <span class="ev ev-recalled">Recalled</span></p>
+  </aside>
+  <p class="more">In the repository: <a href="https://github.com/Foundation-0/hist0ria/blob/main/excavations/other-houses/REPORT.md">other-houses</a>, threads 1, 2 and 3.</p>
+</section>
+
+<!-- ============================================================ X. LOGIC -->
+<section class="chapter" id="logic" data-year="1880 to 1941" data-title="One connective">
+  <header class="ch-head">
+    <p class="ch-where"><span class="ch-num">X</span>Peirce, 1880 · Post, 1941</p>
+    <h2>One connective, thirty-two figures</h2>
+    <p class="ch-figure">32</p>
+    <p class="ch-lede">A classification of logic from 1941 and the figures of Bamana sand divination share one set of 32 patterns.</p>
+  </header>
+
+  <div class="prose">
+    <p>In a manuscript of 1880, not printed until 1933, Charles Peirce showed that a single logical connective is enough to build all the others. Stamm published the same fact in 1911 and Sheffer in 1913. <span class="ev ev-source">Source-checked</span></p>
+    <p>In 1941 Emil Post classified every closed family of logical functions. He gave the test for whether a set of connectives can build everything: the set must escape five families.</p>
+    <p>There are 16 connectives with two inputs, and 65,535 ways to choose a set of them. Your browser has just closed every set under composition, the slow way, and applied Post's test to each.</p>
+  </div>
+
+  <figure class="plate" id="plate-post">
+    <figcaption><span class="plate-no">Plate XIV</span>Post's test on every set of connectives <span class="ev ev-live">Computed here</span></figcaption>
+    <div class="plate-body">
+      <ul class="tally" id="post-tally"></ul>
+      <p class="plate-sub">The 32 affine functions of four inputs. Each grid shows the 16 possible inputs. A filled dot means the function is true there.</p>
+      <div class="patterns" id="post-patterns" aria-label="The 32 affine functions of four inputs, each as a four by four grid"></div>
+      <p class="verdict" id="post-verdict"></p>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>One of Post's five families is the affine functions. On four inputs it has exactly 32 members. One is always false, one is always true, and the other thirty are true for exactly 8 of the 16 inputs.</p>
+    <p>Those 32 are the code already certified, elsewhere in Foundation-0, for Bamana sand divination. The Bamana figures are exactly one of the five walls in Post's test. <span class="ev ev-computed">Computed</span></p>
+  </div>
+
+  <aside class="open">
+    <h3>Still open</h3>
+    <p>The atlas proposes a further test: run Post's tag system from many starting words and record what each one does. Nobody on the project has run it yet.</p>
+  </aside>
+  <p class="more">In the repository: <a href="https://github.com/Foundation-0/hist0ria/blob/main/excavations/other-houses/REPORT.md">other-houses</a>, thread 5.</p>
+</section>
+
+<!-- ============================================================ XI. PACKING -->
+<section class="chapter" id="packing" data-year="1643 to 2023" data-title="A wall found in 2023">
+  <header class="ch-head">
+    <p class="ch-where"><span class="ch-num">XI</span>Descartes, 1643 · a proof of 2023</p>
+    <h2>A wall found in 2023</h2>
+    <p class="ch-figure">0 <span class="of">of</span> 52</p>
+    <p class="ch-lede">Fill the gaps between touching circles for ever. Every curvature is a whole number. Which whole numbers appear was a conjecture until 2023.</p>
+  </header>
+
+  <div class="prose">
+    <p>Start with four circles that all touch. In each gap, draw the circle that touches the three around it. Repeat without end. The curvature of a circle is one divided by its radius. If the first four curvatures are whole numbers, every curvature in the packing is a whole number.</p>
+  </div>
+
+  <figure class="plate" id="plate-packing">
+    <figcaption><span class="plate-no">Plate XV</span>Eight packings and the numbers missing from them <span class="ev ev-live">Computed here</span></figcaption>
+    <div class="plate-body split">
+      <canvas id="pack-canvas" width="840" height="840" role="img" aria-label="An Apollonian packing of circles, each labelled with its whole-number curvature."></canvas>
+      <div class="readouts">
+        <fieldset class="seg wrap" id="pack-root">
+          <legend>First four curvatures</legend>
+        </fieldset>
+        <p class="ro"><span>Curvatures up to 100,000</span><b id="pack-present"></b></p>
+        <p class="ro"><span>Missing, though their remainder on division by 24 is allowed</span><b id="pack-absent"></b></p>
+        <div class="table-wrap" tabindex="0">
+          <table class="ledger" id="pack-table">
+            <thead><tr><th>Family</th><th>Present</th><th>Allowed</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="verdict" id="pack-verdict"></p>
+      </div>
+    </div>
+  </figure>
+
+  <div class="prose">
+    <p>The remainders of these numbers on division by 24 fall in six or eight classes. The conjecture was that every large enough number in those classes appears. Haag, Kertzer, Rickards and Stange proved it false. <span class="ev ev-source">Source-checked</span> <cite>Annals of Mathematics, 2024</cite></p>
+    <p>The study counted first and read the paper afterwards. In eight packings it listed every curvature up to 100,000. Whole families are absent. The packing that starts from −3, 5, 8, 8 contains no square number at all, though 52 squares below 100,000 have an allowed remainder. That agrees with the paper's Theorem 1.6.</p>
+    <p>The counts say nothing beyond 100,000. The theorem for all sizes is the paper's.</p>
+  </div>
+
+  <aside class="open">
+    <h3>Still open</h3>
+    <p>Five of the eight rows in the study's table have not been compared with the paper.</p>
+  </aside>
+  <p class="more">In the repository: <a href="https://github.com/Foundation-0/hist0ria/blob/main/excavations/other-houses/REPORT.md">other-houses</a>, thread 2.</p>
+</section>
+
+<!-- ============================================================ XII. EPILOGUE -->
+<section class="chapter" id="ground" data-year="Today" data-title="Still in the ground">
+  <header class="ch-head">
+    <p class="ch-where"><span class="ch-num">XII</span>Today</p>
+    <h2>Still in the ground</h2>
+    <p class="ch-lede">The digs go on. Here is what has been tried on modern machines, what is still open, and where nobody has looked yet.</p>
+  </header>
+
+  <div class="prose">
+    <h3>Old rules on new machines</h3>
+    <p>Can a technique from an older practice beat a current baseline under the same constraint? Four experiments ran on one processor against exact answers. The losses are reported with the wins. No result here measures GPU performance.</p>
+  </div>
+
+  <div class="table-wrap" tabindex="0">
+    <table class="ledger verdicts">
+      <thead><tr><th>Old idea</th><th>What happened</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>D'Ocagne and Massau: charts that turn a formula into a straight-edge reading</td><td>At equal table size, at least 2,181 times lower maximum error than the best grid tested, in all nine cases. Direct formulas are more accurate still.</td><td><span class="pill win">Win against grids</span></td></tr>
+        <tr><td>Svoboda and Valach: arithmetic on remainders</td><td>8,192 exact outputs, at 0.02 to 0.25 times the speed of the binary baseline.</td><td><span class="pill wall">Obstruction</span></td></tr>
+        <tr><td>The Kerala end correction</td><td>At a quarter of π, three corrected terms give 161/205. Stretched over the whole range it loses to two modern kernels.</td><td><span class="pill wall">Obstruction for the extension</span></td></tr>
+        <tr><td>al-Fārisī and the secondary rainbow</td><td>Sampling near the fold cuts three error measures by 61%, 73% and 47%. Over the full field the mean error rises by 79%.</td><td><span class="pill win">Win for a narrow detector only</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="prose">
+    <p>A fifth experiment takes the task of Book V of Ibn al-Haytham's <i>Optics</i>: find the point on a mirror where a ray from one place reflects to another. In 10,000 test scenes built around a fold, exact arithmetic kept every reflection point. A fast formula in ordinary machine numbers got the number of points wrong in 4,409 scenes. The way roots are sorted in that experiment is a modern adaptation, and the study does not claim that any historical author used it. <span class="ev ev-computed">Computed</span></p>
+
+    <h3>The open ledger</h3>
+    <p>Every chapter ended on something unsettled. Here they are in one place.</p>
+    <ol class="ledger-list">
+      <li><a href="#clay">Babylon.</a> One cell of Plimpton 322, row 2, has no explanation.</li>
+      <li><a href="#count">Hipparchus.</a> Plutarch's second number is 2 away from the count that fits.</li>
+      <li><a href="#pitches">Jing Fang.</a> Four reconstructions of the sixty pitches tie. The table has not been collated in full.</li>
+      <li><a href="#circle">Liu Hui.</a> Who wrote the passage on the 3,072-sided polygon. Zu Chongzhi's method is lost.</li>
+      <li><a href="#sines">Āryabhaṭa.</a> How the sine table was made.</li>
+      <li><a href="#counting">Shen Kuo.</a> Two long figures are corrupt with no simple cause.</li>
+      <li><a href="#degree">al-Ṭūsī and al-Kāshī.</a> Whether al-Ṭūsī used a derivative. One earlier digit of al-Kāshī's chord.</li>
+      <li><a href="#shrine">Edo Japan.</a> Where the temple theorem for any polygon first arose.</li>
+      <li><a href="#packing">Circle packings.</a> Five rows of counts not yet compared with the 2024 paper.</li>
+    </ol>
+
+    <h3>Where nobody has dug yet</h3>
+    <p>The repository keeps an atlas of leads. Most of it was written down from an AI model's memory so that people can check it, and it is marked that way. A few entries:</p>
+    <ul class="leads">
+      <li>A carbonised, unopened scroll from Herculaneum was read by machine learning from X-ray scans. The 2023 Grand Prize was announced in February 2024, for more than 2,000 characters. A few hundred scrolls remain unopened. <span class="ev ev-source">Source-checked</span></li>
+      <li>Korean court astronomers recorded a new star on 11 March 1437. It was identified in 2017, with the help of photographic plates kept at Harvard. <span class="ev ev-source">Source-checked</span></li>
+      <li>Eclipse reports from Babylon, China, Greece and the Arab world, kept since 720 BCE, show the day growing longer by about 1.8 milliseconds a century. <span class="ev ev-source">Source-checked</span></li>
+      <li>Jost Bürgi's way of building a sine table, from the 1580s, was lost for four centuries. The manuscript was found in 2013. <span class="ev ev-recalled">Recalled</span></li>
+      <li>Minggatu, at the Qing court in the 1730s, met the numbers 1, 1, 2, 5, 14, 42 in a series for sines. <span class="ev ev-recalled">Recalled</span></li>
+      <li>Takebe Katahiro, in 1722, applied the cancellation of errors again and again to one set of polygons and reached about 41 digits of π. <span class="ev ev-recalled">Recalled</span></li>
+      <li>The Codex Vergara, an Aztec land register of about 1540, records the sides and areas of hundreds of fields. It is a ready-made set of handed-down numbers to test against computed ones. <span class="ev ev-recalled">Recalled</span></li>
+      <li>Books of Edo mathematics ended with unsolved problems left for the next author. <span class="ev ev-recalled">Recalled</span></li>
+    </ul>
+    <p>An entry leaves the atlas once its source has been read and its claim recomputed.</p>
+
+    <h3>Run the checks yourself</h3>
+    <p>Every study has a verifier, tests and a certificate. They need Python 3 and nothing else.</p>
+  </div>
+
+<pre class="code" tabindex="0"><code>for study in other-houses transformed-fits polygon-wall jing-fang-table exact-operators; do
+  name="${study//-/_}"
+  python3 -I -B "excavations/$study/verify_$name.py" --check
+  python3 -I -B "excavations/$study/test_verify_$name.py"
+done
+
+node docs/check.js    # compares the figures on this page with the certificates</code></pre>
+
+  <div class="prose">
+    <ul class="links">
+      <li><a href="https://github.com/Foundation-0/hist0ria">The repository</a></li>
+      <li><a href="https://github.com/Foundation-0/hist0ria/blob/main/METHOD.md">The method</a></li>
+      <li><a href="https://github.com/Foundation-0/hist0ria/blob/main/atlas/README.md">The atlas</a></li>
+      <li><a href="https://github.com/Foundation-0/hist0ria/blob/main/benchmarks/README.md">The benchmarks</a></li>
+    </ul>
+    <blockquote class="pull closing">
+      <p>The part of a number that its author cared least about is the part that shows how it was made.</p>
+      <footer>From the atlas, on old records</footer>
+    </blockquote>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p><b>hist0ria</b> · Foundation-0 · Apache-2.0</p>
+  <p>This page loads nothing from other sites. Typefaces: Cormorant, Literata and IBM Plex Mono, under the SIL Open Font License.</p>
+</footer>
+
+<script src="exact.js" defer></script>
+<script src="tale.js" defer></script>
+</body>
+</html>
