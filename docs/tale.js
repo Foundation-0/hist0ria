@@ -303,10 +303,12 @@
       osc.stop(start + length + 0.05);
     }
     function play(list, length) {
-      ctx = ctx || new Ctx();
-      if (ctx.state === 'suspended') ctx.resume();
-      const t = ctx.currentTime + 0.05;
-      list.forEach((k) => tone(k, t, length));
+      try {
+        ctx = ctx || new Ctx();
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        const t = ctx.currentTime + 0.05;
+        list.forEach((k) => tone(k, t, length));
+      } catch (err) { /* sound is refused here; the plate still works without it */ }
     }
     buttons[0].addEventListener('click', () => play([0], 1.6));
     buttons[1].addEventListener('click', () => play([Number(slider.value)], 1.6));
